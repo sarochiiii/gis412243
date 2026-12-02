@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>412243 Programming for GIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Course home: same map-sheet look as the weekly pages; the week list is the content */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1716);--ink:light-dark(#152221,#e6efec);--mute:light-dark(#4d5f5c,#a9bab6);--line:light-dark(#d9e2df,#24332f);--panel:light-dark(#f2f6f4,#15211f);--teal:#0f3d3e;--teal2:light-dark(#1f6f6b,#5fb8ae)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans Thai",system-ui,sans-serif}
+h1,h2{font-family:"IBM Plex Sans Thai",sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);font-weight:700}
+h2{font-size:24px;margin-bottom:12px}
+.nw{white-space:nowrap}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--teal);color:#eef6f3}
+header p{color:#d7ebe6;max-width:70ch;margin:14px 0 0}
+.code{color:#b9d8d1;font-size:15px;margin-bottom:8px}
+.phase{margin:22px 0 6px;font-weight:600;color:var(--mute)}
+.wk{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+a.wk:hover,a.wk:focus-visible{background:var(--panel);outline:2px solid var(--teal2)}
+.wk b{font-family:"IBM Plex Sans Thai",sans-serif;color:var(--teal2);white-space:nowrap}
+.wk span.s{font-size:14px;color:var(--mute);white-space:nowrap}
+a.wk span.s{color:var(--teal2);font-weight:600}
+footer{background:var(--teal);color:#cfe6e0;font-size:14px}
+@media(max-width:560px){.wk{grid-template-columns:3.6em minmax(0,1fr)}.wk span.s{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="code">412243 Computer Programming for GIS</div>
+<h1><span class="nw">การเขียนโปรแกรม</span><wbr><span class="nw">คอมพิวเตอร์</span><wbr><span class="nw">สำหรับ</span><wbr><span class="nw">ระบบสารสนเทศ</span><wbr><span class="nw">ภูมิศาสตร์</span></h1>
+<p>พื้นฐานการเขียนโปรแกรมคอมพิวเตอร์ กระบวนการทำงานของคอมพิวเตอร์ การวิเคราะห์ปัญหา ผังงาน โครงสร้างการควบคุม โครงสร้างของโปรแกรม ตัวดำเนินการและนิพจน์ การรับและแสดงผลข้อมูล ฟังก์ชันต่าง ๆ ด้าน GIS โดยใช้ JavaScript บน Google Earth Engine</p>
+</div></header>
+<main class="band"><div class="wrap">
+<h2>บทเรียนรายสัปดาห์</h2>
+<div id="list"></div>
+</div></main>
+<footer class="band"><div class="wrap">หลักสูตรภูมิศาสตร์และภูมิสารสนเทศ มหาวิทยาลัยราชภัฏนครราชสีมา</div></footer>
+<script>
+{
+// เพิ่มบทเรียนใหม่: ใส่ true ในช่องที่ 3 เมื่ออัปโหลดโฟลเดอร์ weekXX แล้ว
+const W=[
+[1,'แนะนำรายวิชา ภูมิสารสนเทศ และกระบวนการทำงานของคอมพิวเตอร์',true],
+[2,'สถาปัตยกรรม GEE การวิเคราะห์ปัญหา และผังงาน',false],
+[3,'JavaScript I: ไวยากรณ์ ตัวดำเนินการ และนิพจน์',false],
+[4,'JavaScript II: โครงสร้างควบคุม Array/Object และฟังก์ชัน',false],
+[5,'Client-side กับ Server-side object',false],
+[6,'Data catalog และการเลือกข้อมูล',false],
+[7,'Geometry และ data model',false],
+[8,'การแสดงผลข้อมูล และสอบกลางภาค',false],
+[9,'Collection processing: filter–map–reduce',false],
+[10,'Image และ Feature processing',false],
+[11,'Spectral index และ band math',false],
+[12,'DEM, terrain และ spatial operation ขั้นสูง',false],
+[13,'Machine learning ใน GEE',false],
+[14,'กรณีศึกษา และการจัดการข้อมูล/สคริปต์',false],
+[15,'Earth Engine Apps และนำเสนอโครงงาน',false]
+];
+const P={1:'สัปดาห์ 1–5 พื้นฐานการเขียนโปรแกรม',6:'สัปดาห์ 6–12 ฟังก์ชัน GIS ใน GEE',13:'สัปดาห์ 13–15 ประยุกต์ใช้และโครงงาน'};
+const pad=n=>(n<10?'0':'')+n;
+document.getElementById('list').innerHTML=W.map(w=>{
+const head=P[w[0]]?'<div class="phase">'+P[w[0]]+'</div>':'';
+const inner='<b>สัปดาห์ '+w[0]+'</b><span>'+w[1]+'</span><span class="s">'+(w[2]?'เปิดบทเรียน →':'เร็ว ๆ นี้')+'</span>';
+return head+(w[2]?'<a class="wk" href="week'+pad(w[0])+'/">'+inner+'</a>':'<div class="wk">'+inner+'</div>');
+}).join('');
+}
+</script>
+</body>
+</html>
