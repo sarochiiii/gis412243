@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>412243 สัปดาห์ที่ 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a lesson sheet students keep open during the lab, same family as week 1
+   IDEA a flowchart worksheet: the week's own lab problem drawn with standard flowchart symbols
+   PICTURE the flowchart for "find the least-cloudy Landsat image of Nakhon Ratchasima", built in HTML so text stays readable
+   COLOUR deep map-teal hero band, paper white body, ochre decision, river blue I/O, map-red terminal accent
+   TYPE IBM Plex Sans Thai display + Noto Sans Thai text, IBM Plex Mono for code
+   LAYOUT hero: title and objectives left, flowchart right; phone stacks title, flowchart, objectives */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1716);--ink:light-dark(#152221,#e6efec);--mute:light-dark(#4d5f5c,#a9bab6);--line:light-dark(#d9e2df,#24332f);--panel:light-dark(#f2f6f4,#15211f);--teal:#0f3d3e;--teal2:light-dark(#1f6f6b,#5fb8ae);--ochre:#e3a93b;--river:#3b8ed0;--red:light-dark(#c8323f,#ff6b78);--code:light-dark(#0f2524,#0a1312)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Thai","Noto Sans Thai",sans-serif;line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--teal2)}
+.nw{white-space:nowrap}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--teal);color:#eef6f3}
+.hero a{color:#bfe6dd}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.code-id{font-size:15px;color:#b9d8d1;margin-bottom:10px}
+.hero p{color:#d7ebe6}
+.obj{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.obj li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+.obj b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ochre);color:#1c1405;font-size:14px}
+/* flowchart */
+.fc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,170px);justify-content:center;column-gap:14px;align-items:center;font-size:15px;line-height:1.35}
+.fc>*{grid-column:1}
+.fc .side{grid-column:2;grid-row:9}
+.fc .back{grid-column:2;grid-row:5 / span 4;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:14px;color:#ffd58a;text-align:center;border-right:2px dashed #ffd58a;border-top:2px dashed #ffd58a;border-radius:0 12px 0 0;margin:14px 46% 0 -14px;padding-right:4px}
+.node{justify-self:center;width:100%;text-align:center;padding:10px 16px;color:#10201e;font-weight:600}
+.term{background:#ff8f9a;border-radius:999px;max-width:180px}
+.io{background:#9dd3ff;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);padding-inline:26px}
+.proc{background:#eef6f3;border-radius:3px}
+.dec{background:var(--ochre);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);max-width:240px;padding:26px 34px;aspect-ratio:2/1;display:grid;place-items:center}
+.arr{justify-self:center;height:22px;width:2px;background:#cfe6e0;position:relative;margin:2px 0}
+.arr::after{content:"";position:absolute;left:-5px;bottom:-1px;border:6px solid transparent;border-top:8px solid #cfe6e0;border-bottom:0}
+.lab{font-size:13px;color:#ffd58a;justify-self:center;margin-top:-2px}
+.side .node{max-width:none}
+.yesno{display:flex;justify-content:space-between;font-size:13px;color:#ffd58a}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);outline:2px solid var(--teal2)}
+@media(max-width:899px){nav.toc{position:static}}
+section+section{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--panel)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.sym{width:86px}
+td.sym svg{display:block;width:70px;height:40px}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;overflow-wrap:anywhere}
+.arch{display:grid;grid-template-columns:minmax(0,1.1fr) 36px minmax(0,1fr) 36px minmax(0,1.2fr) 36px minmax(0,1fr);align-items:stretch;margin:16px 0}
+.arch .col{display:grid;gap:6px}
+.arch .col>b{font-family:"IBM Plex Sans Thai",sans-serif;font-size:15px}
+.arch .it{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.4}
+.arch .g .it{background:var(--teal);color:#eef6f3;border-color:var(--teal)}
+.arch .ar{display:grid;place-items:center;font-size:22px;color:var(--teal2)}
+.steps6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0;counter-reset:s}
+.steps6 div{border-radius:10px;padding:12px 14px;background:var(--panel);border-top:5px solid var(--teal2);counter-increment:s}
+.steps6 div::before{content:"ขั้นที่ " counter(s);display:block;font-size:13px;color:var(--mute)}
+.steps6 b{display:block;font-family:"IBM Plex Sans Thai",sans-serif}
+.struct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.struct .card{display:grid;grid-template-rows:auto 150px auto;gap:6px}
+.struct svg{width:100%;height:150px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin-top:0}
+.note{border-left:4px solid var(--ochre);padding:8px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:12px 0}
+ol.steps{padding-left:22px;margin:8px 0 0}
+ol.steps li{margin-bottom:8px;padding-left:4px}
+.codebox{position:relative;margin:10px 0 16px}
+.codebox pre{background:var(--code);color:#d9efe9;border-radius:12px;padding:16px;padding-top:44px;margin:0;font:14px/1.6 "IBM Plex Mono",monospace;overflow-x:auto}
+.codebox .lb{position:absolute;top:10px;left:16px;font-size:13px;color:#9fc7bd}
+.copy{position:absolute;top:6px;right:8px;min-height:32px;padding:4px 12px;border-radius:8px;border:1px solid #3c615b;background:#163330;color:#e6f5ef;font:14px "Noto Sans Thai",sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--ochre)}
+.c1{color:#8fb9ad}.c2{color:#f2c46d}.c3{color:#9dd3ff}
+.quiz{display:grid;gap:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.q p{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px "Noto Sans Thai",sans-serif;cursor:pointer}
+.opts button:hover{border-color:var(--teal2)}
+.opts button:focus-visible{outline:2px solid var(--teal2)}
+.opts button.ok{background:#1f6f6b;color:#fff;border-color:#1f6f6b}
+.opts button.no{background:color-mix(in srgb,var(--red) 18%,var(--bg));border-color:var(--red)}
+.fb{min-height:1.6em;margin:8px 0 0;font-size:15px;color:var(--mute)}
+.score{font-weight:600;font-size:18px;margin-top:6px}
+.reset{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--teal2);background:transparent;color:var(--ink);font:15px "Noto Sans Thai",sans-serif;cursor:pointer}
+.refs p{padding-left:2em;text-indent:-2em;font-size:15px;max-width:none}
+footer{background:var(--teal);color:#cfe6e0;font-size:14px}
+@media(max-width:900px){.arch{grid-template-columns:minmax(0,1fr)}.arch .ar{transform:rotate(90deg);height:30px}}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.steps6,.struct{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps6,.struct{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 5px}.fc{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<div class="code-id">412243 Computer Programming for GIS · สัปดาห์ที่ 2 จาก 15 · <a href="../">หน้ารายวิชา</a></div>
+<h1><span class="nw">สถาปัตยกรรม GEE</span> <span class="nw">การวิเคราะห์ปัญหา</span> <span class="nw">และผังงาน</span></h1>
+<p style="margin-top:14px">ก่อนเขียนโค้ด ผู้เขียนโปรแกรมต้องรู้ว่าคำสั่งไปทำงานที่ใด และต้องแตกปัญหาให้เป็นลำดับขั้นที่ชัดเจน สัปดาห์นี้ใช้โจทย์เดียวตลอดคาบ คือ “หาภาพ Landsat 9 ที่มีเมฆน้อยที่สุดของจังหวัดนครราชสีมา” ผังงานด้านข้างคือคำตอบที่จะเขียนเป็นโค้ดในปฏิบัติการ</p>
+<ul class="obj">
+<li><b>1</b><span>อธิบายองค์ประกอบของ GEE ได้แก่ client, Earth Engine API และโครงสร้างพื้นฐานของ Google</span></li>
+<li><b>2</b><span>ใช้ GEE Guides, API Reference, Docs, Inspector และรูปแบบเวลา ISO 8601 ได้</span></li>
+<li><b>3</b><span>วิเคราะห์ปัญหาเชิงพื้นที่โดยแยก input, process และ output</span></li>
+<li><b>4</b><span>เขียนผังงานและ pseudocode แล้วแปลงเป็นสคริปต์ GEE</span></li>
+</ul>
+</div>
+<div class="fc" role="img" aria-label="ผังงานการหาภาพ Landsat 9 ที่มีเมฆน้อยที่สุดของจังหวัดนครราชสีมา">
+<div class="node term">เริ่มต้น</div>
+<div class="arr"></div>
+<div class="node io">รับขอบเขต จ.นครราชสีมา ช่วงวันที่ และเกณฑ์เมฆ 10%</div>
+<div class="arr"></div>
+<div class="node proc">โหลด Landsat 9 และกรองตาม<span class="nw">พื้นที่</span>และ<span class="nw">วันที่</span></div>
+<div class="arr"></div>
+<div class="node proc">เรียงตาม CLOUD_COVER แล้ว<span class="nw">เลือกภาพแรก</span></div>
+<div class="arr"></div>
+<div class="node dec">เมฆ ≤ 10% ?</div>
+<div class="lab">ใช่</div>
+<div class="node io" style="margin-top:4px">แสดงภาพบนแผนที่ และพิมพ์<span class="nw">วันที่ภาพ</span></div>
+<div class="arr"></div>
+<div class="node term">จบ</div>
+<div class="back">↑ กลับไป<br>กรองใหม่</div>
+<div class="side"><div class="yesno"><span>ไม่ใช่ →</span></div><div class="node proc">ขยายช่วงวันที่</div></div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="สารบัญ"><div class="scroll">
+<a href="../">← หน้ารายวิชา</a><a href="#arch">สถาปัตยกรรม GEE</a><a href="#compute">การคำนวณและโควตา</a><a href="#ref">แหล่งอ้างอิง</a><a href="#time">เวลา ISO 8601</a><a href="#analysis">การวิเคราะห์ปัญหา</a><a href="#flow">ผังงาน</a><a href="#lab">ปฏิบัติการ</a><a href="#quiz">แบบทดสอบ</a><a href="#hw">การบ้าน</a>
+</div></nav>
+
+<main>
+<section class="band" id="arch"><div class="wrap">
+<h2>ผู้เรียนเขียนคำสั่งที่ client ส่วนข้อมูลและการคำนวณอยู่ที่ Google</h2>
+<p>GEE เป็นแพลตฟอร์มคำนวณข้อมูลเชิงพื้นที่บนโครงสร้างพื้นฐานของ Google ผู้ใช้โต้ตอบได้หลายช่องทาง ทุกช่องทางส่งคำขอผ่าน Earth Engine API ไปยัง server ที่เก็บคลังข้อมูลระดับ petabyte และคำนวณแบบขนาน แล้วส่งเฉพาะผลลัพธ์กลับมา (Gorelick et al., 2017)</p>
+<div class="arch" aria-label="ผังสถาปัตยกรรม GEE">
+<div class="col"><b>Client (ผู้ใช้)</b><div class="it">Code Editor: เขียน JavaScript บนเว็บ</div><div class="it">Python client library เช่น บน Google Colab</div><div class="it">Explorer และ Earth Engine Apps</div></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="col"><b>Earth Engine API</b><div class="it">REST API ที่ client library ห่อหุ้มไว้</div><div class="it">ตรวจสิทธิ์ผ่าน Cloud project</div></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="col g"><b>โครงสร้างพื้นฐาน Google</b><div class="it">Data Catalog: Landsat, Sentinel, DEM, ภูมิอากาศ</div><div class="it">การคำนวณแบบขนาน วัดเป็น EECU</div><div class="it">Asset ของผู้ใช้</div></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="col"><b>ผลลัพธ์</b><div class="it">Tile แผนที่</div><div class="it">ค่าใน Console และกราฟ</div><div class="it">ไฟล์ export ไป Drive, Asset, Cloud Storage</div></div>
+</div>
+<div class="two">
+<div>
+<h3>Code Editor กับ Python ต่างกันที่การยืนยันตัวตน</h3>
+<p>Code Editor ยืนยันตัวตนให้อัตโนมัติเมื่อลงชื่อเข้าใช้ ส่วน Python ต้องเรียก <code>ee.Authenticate()</code> และ <code>ee.Initialize(project='ชื่อ-project')</code> ก่อนใช้งานทุกครั้ง รายวิชานี้ใช้ Code Editor เป็นหลัก</p>
+</div>
+<div>
+<h3>คำสั่งจะทำงานเมื่อมีการขอผลลัพธ์</h3>
+<p>บรรทัดอย่าง <code>var col = ee.ImageCollection(...)</code> ยังไม่ดึงข้อมูลใด ๆ เป็นเพียงการสร้างคำสั่ง GEE จะคำนวณจริงเมื่อเราขอผลลัพธ์ผ่าน <code>print()</code>, <code>Map.addLayer()</code> หรือ <code>Export</code> เท่านั้น</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="compute"><div class="wrap two">
+<div>
+<h2>การคำนวณวัดเป็น EECU และมีโควตาต่อผู้ใช้</h2>
+<p>Earth Engine Compute Unit (EECU) เป็นหน่วยแทนพลังประมวลผลขณะหนึ่ง GEE ติดตามปริมาณการใช้งานเป็น EECU-seconds หรือ EECU-hours เพราะ Google ใช้หน่วยประมวลผลหลายแบบ จึงต้องมีหน่วยกลางสำหรับเทียบกัน</p>
+<p>เมื่อสคริปต์ช้าหรือหน่วยความจำไม่พอ ให้ใช้ <b>Profiler</b>: เลือก Run with profiler จากลูกศรข้างปุ่ม Run หรือกด Ctrl+Alt+Enter แท็บ Profiler จะแสดงว่าคำสั่งใดใช้ CPU และหน่วยความจำมากที่สุด</p>
+</div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>โควตา (ค่าเริ่มต้น)</th><th class="n">ค่า</th></tr></thead>
+<tbody>
+<tr><td>คำขอพร้อมกันสูงสุด</td><td class="n">40 คำขอ</td></tr>
+<tr><td>อัตราคำขอต่อผู้ใช้</td><td class="n">100 คำขอ/วินาที</td></tr>
+<tr><td>งาน batch (Export) เฉลี่ยพร้อมกัน</td><td class="n">2 งาน</td></tr>
+<tr><td>พื้นที่เก็บ Asset</td><td class="n">250 GB</td></tr>
+<tr><td>จำนวน Asset</td><td class="n">10,000 รายการ</td></tr>
+</tbody></table></div>
+<div class="note">ค่าในตารางมาจากเอกสาร Lecture Day 1 (2567) ซึ่งอ้างหน้า Usage and quotas ของ GEE ค่าอาจเปลี่ยนตามประเภทการใช้งานของ Cloud project ให้ตรวจค่าปัจจุบันที่ <a href="https://developers.google.com/earth-engine/guides/usage">developers.google.com/earth-engine/guides/usage</a></div>
+</div>
+</div></section>
+
+<section class="band" id="ref"><div class="wrap two">
+<div>
+<h2>คู่มือ GEE มี 3 ส่วน ใช้ต่างกันตามจุดประสงค์</h2>
+<div class="scroll"><table>
+<thead><tr><th>แหล่ง</th><th>ใช้เมื่อ</th></tr></thead>
+<tbody>
+<tr><td><a href="https://developers.google.com/earth-engine/guides">Guides</a></td><td>เรียนแนวคิด เช่น ImageCollection, reducer, scale ควรอ่านก่อนใช้งาน</td></tr>
+<tr><td><a href="https://developers.google.com/earth-engine/tutorials/tutorial_js_01">API Tutorials</a></td><td>ฝึกตามตัวอย่างทีละขั้นด้วย JavaScript</td></tr>
+<tr><td><a href="https://developers.google.com/earth-engine/apidocs">API Reference</a></td><td>ค้นรูปแบบคำสั่ง อาร์กิวเมนต์ และค่าที่คืนกลับ</td></tr>
+<tr><td>แท็บ Docs ใน Code Editor</td><td>ค้นคำสั่งเดียวกับ API Reference ได้โดยไม่ต้องออกจากหน้าเขียนโค้ด</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3 style="margin-top:0">อ่านชื่อคำสั่งใน API Reference</h3>
+<div class="scroll"><table>
+<thead><tr><th>ส่วน</th><th>ลักษณะ</th><th>ตัวอย่าง</th></tr></thead>
+<tbody>
+<tr><td>Class</td><td>ต้นแบบของ object ขึ้นต้นด้วยตัวพิมพ์ใหญ่</td><td><code>ee.Image</code></td></tr>
+<tr><td>Constructor</td><td>สร้าง object ของ class นั้น</td><td><code>ee.Image(0)</code></td></tr>
+<tr><td>Sub-constructor</td><td>สร้าง object แบบเฉพาะ</td><td><code>ee.Geometry.BBox(...)</code></td></tr>
+<tr><td>Method</td><td>คำสั่งที่เรียกจาก object มักคืน object ใหม่ จึงต่อคำสั่งเป็นสายได้</td><td><code>col.filterDate(...).first()</code></td></tr>
+<tr><td>ฟังก์ชันของ ee</td><td>ขึ้นต้นด้วยตัวพิมพ์เล็ก ไม่ใช่ class</td><td><code>ee.Algorithms.If(...)</code></td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="time"><div class="wrap two">
+<div>
+<h2>วันที่ใน GEE เขียนตาม ISO 8601</h2>
+<p>รูปแบบคือ <code>YYYY-MM-DDTHH:MM:SS+HH</code> ถ้าไม่ระบุเวลาจะถือเป็นเวลา 00:00 UTC ประเทศไทยใช้เวลา ICT ซึ่งเร็วกว่า UTC 7 ชั่วโมง ภาพดาวเทียมใน GEE บันทึกเวลาเป็น UTC</p>
+<div class="note"><code>filterDate('2025-01-01', '2025-05-01')</code> รวมวันเริ่มต้น แต่ไม่รวมวันสิ้นสุด จึงได้ภาพตั้งแต่ 1 มกราคม ถึง 30 เมษายน 2025</div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>เขตเวลา</th><th>ช่วงเวลาเดียวกัน เขียนแบบ ISO 8601</th></tr></thead>
+<tbody>
+<tr><td>UTC/GMT</td><td><code>2023-02-23T03:00:00+00</code></td></tr>
+<tr><td>ประเทศไทย (ICT)</td><td><code>2023-02-23T10:00:00+07</code></td></tr>
+<tr><td>ญี่ปุ่น (JST)</td><td><code>2023-02-23T12:00:00+09</code></td></tr>
+<tr><td>วันที่อย่างเดียว</td><td><code>2023-02-23</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="analysis"><div class="wrap">
+<h2>วิเคราะห์ปัญหาจากผลลัพธ์ที่ต้องการก่อน แล้วย้อนหาข้อมูลและวิธีการ</h2>
+<div class="steps6">
+<div><b>กำหนดผลลัพธ์</b>ต้องการอะไร ในรูปแบบใด เช่น ภาพ 1 ภาพบนแผนที่ พร้อมวันที่</div>
+<div><b>ระบุข้อมูลนำเข้า</b>ใช้ข้อมูลใด พื้นที่ใด ช่วงเวลาใด และเงื่อนไขอะไร</div>
+<div><b>กำหนดวิธีประมวลผล</b>ต้องกรอง คำนวณ หรือเปรียบเทียบอะไรบ้าง</div>
+<div><b>ออกแบบลำดับขั้น</b>เขียนผังงานหรือ pseudocode ให้ทำตามได้ทีละขั้น</div>
+<div><b>เขียนโปรแกรม</b>แปลงแต่ละกล่องของผังงานเป็นคำสั่ง</div>
+<div><b>ทดสอบและปรับปรุง</b>ตรวจผลกับความจริง เช่น ดูภาพด้วย Inspector</div>
+</div>
+<h3>ตัวอย่าง: แยก input–process–output ของโจทย์ประจำสัปดาห์</h3>
+<div class="scroll"><table>
+<thead><tr><th>ส่วน</th><th>รายละเอียด</th><th>คำสั่ง GEE ที่เกี่ยวข้อง</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td>ขอบเขต จ.นครราชสีมา, ภาพ Landsat 9 Level 2, ช่วงวันที่ 1 ม.ค.–30 เม.ย. 2025, เกณฑ์เมฆ 10%</td><td><code>ee.FeatureCollection</code>, <code>ee.ImageCollection</code></td></tr>
+<tr><td>Process</td><td>กรองภาพตามพื้นที่และวันที่ เรียงตามเปอร์เซ็นต์เมฆ เลือกภาพแรก ตรวจเกณฑ์</td><td><code>filterBounds</code>, <code>filterDate</code>, <code>sort</code>, <code>first</code></td></tr>
+<tr><td>Output</td><td>ภาพสีจริงบนแผนที่ วันที่ถ่ายภาพ และค่า CLOUD_COVER ใน Console</td><td><code>Map.addLayer</code>, <code>print</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+<h2>ผังงานใช้สัญลักษณ์มาตรฐาน และประกอบจากโครงสร้าง 3 แบบ</h2>
+<div class="two">
+<div class="scroll"><table>
+<thead><tr><th>สัญลักษณ์</th><th>ชื่อ</th><th>ความหมาย</th></tr></thead>
+<tbody>
+<tr><td class="sym"><svg viewBox="0 0 70 40" aria-hidden="true"><rect x="3" y="8" width="64" height="24" rx="12" fill="#ff8f9a"/></svg></td><td>Terminal</td><td>จุดเริ่มต้นและจุดสิ้นสุด</td></tr>
+<tr><td class="sym"><svg viewBox="0 0 70 40" aria-hidden="true"><polygon points="12,8 67,8 58,32 3,32" fill="#9dd3ff"/></svg></td><td>Input/Output</td><td>รับข้อมูลหรือแสดงผล</td></tr>
+<tr><td class="sym"><svg viewBox="0 0 70 40" aria-hidden="true"><rect x="3" y="8" width="64" height="24" fill="#cfe6e0" stroke="#1f6f6b"/></svg></td><td>Process</td><td>การคำนวณหรือการกระทำกับข้อมูล</td></tr>
+<tr><td class="sym"><svg viewBox="0 0 70 40" aria-hidden="true"><polygon points="35,3 67,20 35,37 3,20" fill="#e3a93b"/></svg></td><td>Decision</td><td>เงื่อนไขที่ให้คำตอบ ใช่/ไม่ใช่</td></tr>
+<tr><td class="sym"><svg viewBox="0 0 70 40" aria-hidden="true"><rect x="3" y="8" width="64" height="24" fill="#cfe6e0" stroke="#1f6f6b"/><line x1="11" y1="8" x2="11" y2="32" stroke="#1f6f6b"/><line x1="59" y1="8" x2="59" y2="32" stroke="#1f6f6b"/></svg></td><td>Predefined process</td><td>เรียกใช้ขั้นตอนหรือฟังก์ชันที่กำหนดไว้แล้ว</td></tr>
+<tr><td class="sym"><svg viewBox="0 0 70 40" aria-hidden="true"><line x1="5" y1="20" x2="58" y2="20" stroke="#1f6f6b" stroke-width="2.5"/><polygon points="58,14 67,20 58,26" fill="#1f6f6b"/></svg></td><td>Flow line</td><td>ทิศทางการทำงาน</td></tr>
+<tr><td class="sym"><svg viewBox="0 0 70 40" aria-hidden="true"><circle cx="35" cy="20" r="12" fill="none" stroke="#1f6f6b" stroke-width="2"/></svg></td><td>Connector</td><td>จุดเชื่อมเมื่อผังงานต่อหน้า</td></tr>
+</tbody></table></div>
+<div>
+<h3 style="margin-top:0">Pseudocode ของผังงานด้านบน</h3>
+<div class="codebox"><span class="lb">pseudocode</span><button class="copy" type="button">คัดลอก</button><pre><code>เริ่มต้น
+  รับ ขอบเขตจังหวัด, วันเริ่ม, วันสิ้นสุด, เกณฑ์เมฆ = 10
+  ทำซ้ำ
+    ภาพทั้งหมด ← Landsat 9 ที่ตัดกับขอบเขต ระหว่างวันเริ่มถึงวันสิ้นสุด
+    ภาพที่ดีที่สุด ← ภาพที่ CLOUD_COVER น้อยที่สุด
+    ถ้า CLOUD_COVER ≤ เกณฑ์เมฆ แล้ว
+      แสดงภาพบนแผนที่ และพิมพ์วันที่
+      ออกจากการทำซ้ำ
+    มิฉะนั้น
+      วันสิ้นสุด ← วันสิ้นสุด + 1 เดือน
+จบ</code></pre></div>
+</div>
+</div>
+<h3>โครงสร้างควบคุม 3 แบบ</h3>
+<div class="struct">
+<div class="card"><h3>Sequence (ลำดับ)</h3><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="60" y="6" width="80" height="28" fill="#cfe6e0" stroke="#1f6f6b"/><rect x="60" y="61" width="80" height="28" fill="#cfe6e0" stroke="#1f6f6b"/><rect x="60" y="116" width="80" height="28" fill="#cfe6e0" stroke="#1f6f6b"/><path d="M100 34V58M100 89V113" stroke="#1f6f6b" stroke-width="2"/><polygon points="95,54 105,54 100,61" fill="#1f6f6b"/><polygon points="95,109 105,109 100,116" fill="#1f6f6b"/></svg><span>ทำทีละคำสั่งจากบนลงล่าง</span></div>
+<div class="card"><h3>Selection (เลือกทำ)</h3><svg viewBox="0 0 200 150" aria-hidden="true"><polygon points="100,4 150,34 100,64 50,34" fill="#e3a93b"/><rect x="4" y="96" width="70" height="28" fill="#cfe6e0" stroke="#1f6f6b"/><rect x="126" y="96" width="70" height="28" fill="#cfe6e0" stroke="#1f6f6b"/><path d="M50 34H39V93M150 34H161V93" stroke="#1f6f6b" stroke-width="2" fill="none"/><polygon points="34,89 44,89 39,96" fill="#1f6f6b"/><polygon points="156,89 166,89 161,96" fill="#1f6f6b"/></svg><span>ทำทางใดทางหนึ่งตามเงื่อนไข: if/else</span></div>
+<div class="card"><h3>Repetition (ทำซ้ำ)</h3><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="60" y="6" width="80" height="28" fill="#cfe6e0" stroke="#1f6f6b"/><polygon points="100,56 150,84 100,112 50,84" fill="#e3a93b"/><path d="M100 34V53M150 84H180V20H140M100 112V146" stroke="#1f6f6b" stroke-width="2" fill="none"/><polygon points="95,49 105,49 100,56" fill="#1f6f6b"/><polygon points="146,15 146,25 139,20" fill="#1f6f6b"/></svg><span>ทำซ้ำจนกว่าเงื่อนไขเป็นเท็จ: for/while หรือ map ใน GEE</span></div>
+</div>
+</div></section>
+
+<section class="band" id="lab"><div class="wrap">
+<h2>ปฏิบัติการ: จากผังงานสู่สคริปต์</h2>
+<div class="two">
+<div>
+<h3>2.1 เขียนผังงานด้วยมือ</h3>
+<ol class="steps">
+<li>เลือกโจทย์ 1 ข้อ: (ก) หาภาพ Sentinel-2 ที่มีเมฆน้อยที่สุดของอำเภอเมืองนครราชสีมาในฤดูแล้ง (ข) ตัดสินว่าจุดที่คลิกบนแผนที่เป็นพืชพรรณหรือไม่ จากค่า NDVI มากกว่า 0.3</li>
+<li>แยก input, process และ output เป็นตาราง</li>
+<li>วาดผังงานบนกระดาษหรือ <a href="https://app.diagrams.net">diagrams.net</a> โดยใช้สัญลักษณ์มาตรฐาน และต้องมี Decision อย่างน้อย 1 จุด</li>
+<li>เขียน pseudocode ภาษาไทยคู่กับผังงาน</li>
+</ol>
+</div>
+<div>
+<h3>2.2 สำรวจ Docs และ Inspector</h3>
+<ol class="steps">
+<li>ในแท็บ Docs ค้น <code>ee.ImageCollection.sort</code> แล้วจดว่ารับอาร์กิวเมนต์อะไร และค่าเริ่มต้นเรียงจากน้อยไปมากหรือมากไปน้อย</li>
+<li>ค้น <code>ee.ImageCollection.filterDate</code> และ <code>ee.Image.date</code> แล้วจดชนิดของค่าที่คืนกลับ</li>
+<li>หลังรันสคริปต์ 2.3 ให้ใช้ Inspector คลิกที่แหล่งน้ำ 1 จุด แล้วจดค่า SR_B4, SR_B3 และ SR_B2</li>
+<li>รันสคริปต์อีกครั้งด้วย Run with profiler แล้วจดว่าคำสั่งใดใช้ทรัพยากรมากที่สุด</li>
+</ol>
+</div>
+</div>
+<h3>2.3 แปลงผังงานประจำสัปดาห์เป็นสคริปต์</h3>
+<p>ความเห็นในโค้ด (บรรทัดที่ขึ้นต้นด้วย <code>//</code>) บอกว่าแต่ละช่วงตรงกับกล่องใดในผังงาน</p>
+<div class="codebox"><span class="lb">week02_leastcloud.js</span><button class="copy" type="button">คัดลอก</button><pre><code><span class="c1">// [Input] ขอบเขตจังหวัด ช่วงวันที่ และเกณฑ์เมฆ</span>
+var provinces = ee.FeatureCollection(<span class="c2">'FAO/GAUL_SIMPLIFIED_500m/2015/level1'</span>);
+var korat = provinces.filter(ee.Filter.eq(<span class="c2">'ADM1_NAME'</span>, <span class="c2">'Nakhon Ratchasima'</span>));
+var startDate = <span class="c2">'2025-01-01'</span>;
+var endDate = <span class="c2">'2025-05-01'</span>;          <span class="c1">// ไม่รวมวันนี้</span>
+var maxCloud = <span class="c3">10</span>;                    <span class="c1">// เปอร์เซ็นต์</span>
+
+<span class="c1">// [Process] โหลด Landsat 9 และกรองตามพื้นที่และวันที่</span>
+var collection = ee.ImageCollection(<span class="c2">'LANDSAT/LC09/C02/T1_L2'</span>)
+  .filterBounds(korat)
+  .filterDate(startDate, endDate);
+print(<span class="c2">'จำนวนภาพที่ผ่านการกรอง'</span>, collection.size());
+
+<span class="c1">// [Process] เรียงตาม CLOUD_COVER แล้วเลือกภาพแรก</span>
+var best = ee.Image(collection.sort(<span class="c2">'CLOUD_COVER'</span>).first());
+var cloud = ee.Number(best.get(<span class="c2">'CLOUD_COVER'</span>));
+
+<span class="c1">// [Decision] เมฆ ≤ เกณฑ์ ? (ตัดสินฝั่ง server ด้วย ee.Algorithms.If)</span>
+var verdict = ee.Algorithms.If(cloud.lte(maxCloud),
+  <span class="c2">'ผ่านเกณฑ์'</span>,
+  <span class="c2">'เมฆมากเกินเกณฑ์: ขยายช่วงวันที่แล้วรันใหม่'</span>);
+
+<span class="c1">// [Output] พิมพ์ผล และแสดงภาพสีจริง</span>
+print(<span class="c2">'วันที่ถ่ายภาพ (UTC)'</span>, best.date().format(<span class="c2">'YYYY-MM-dd'</span>));
+print(<span class="c2">'CLOUD_COVER (%)'</span>, cloud);
+print(<span class="c2">'ผลการตรวจเกณฑ์'</span>, verdict);
+
+var sr = best.select(<span class="c2">'SR_B.'</span>).multiply(<span class="c3">0.0000275</span>).add(<span class="c3">-0.2</span>);  <span class="c1">// scale factor ของ Collection 2 Level 2</span>
+Map.centerObject(korat, <span class="c3">8</span>);
+Map.addLayer(sr, {bands: [<span class="c2">'SR_B4'</span>, <span class="c2">'SR_B3'</span>, <span class="c2">'SR_B2'</span>], min: <span class="c3">0</span>, max: <span class="c3">0.3</span>}, <span class="c2">'Landsat 9 สีจริง'</span>);
+Map.addLayer(korat.style({color: <span class="c2">'red'</span>, fillColor: <span class="c2">'00000000'</span>}), {}, <span class="c2">'ขอบเขตนครราชสีมา'</span>);</code></pre></div>
+<div class="note">ภาพที่ได้เป็นภาพ Landsat <b>1 scene</b> จึงอาจคลุมจังหวัดเพียงบางส่วน เพราะจังหวัดนครราชสีมากว้างเกินหนึ่ง scene การรวมหลายภาพให้เต็มจังหวัดเรียนในสัปดาห์ที่ 9 ส่วน ee.Algorithms.If และเหตุผลที่ไม่ใช้ if ของ JavaScript กับ ee object เรียนในสัปดาห์ที่ 5</div>
+<h3>2.4 ทดลองต่อยอด</h3>
+<ol class="steps">
+<li>เปลี่ยน <code>maxCloud</code> เป็น 1 แล้วรันใหม่ ผลการตรวจเกณฑ์เปลี่ยนหรือไม่</li>
+<li>ถ้าไม่ผ่านเกณฑ์ ให้เลื่อน <code>endDate</code> ออกไปครั้งละ 1 เดือน ตามกล่อง “ขยายช่วงวันที่” ในผังงาน แล้วบันทึกว่าต้องขยายกี่ครั้ง</li>
+<li>เปรียบเทียบจำนวนภาพใน Console กับวันที่ของภาพที่เลือก แล้วอธิบายว่าทำไมภาพในฤดูแล้งจึงมีเมฆน้อยกว่า</li>
+</ol>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>แบบทดสอบท้ายบท 6 ข้อ</h2>
+<div class="quiz" id="qz"></div>
+<p class="score" id="score">ตอบแล้ว 0 จาก 6 ข้อ</p>
+<button class="reset" id="reset" type="button">เริ่มทำใหม่</button>
+</div></section>
+
+<section class="band" id="hw"><div class="wrap two">
+<div>
+<h2>การบ้านส่งก่อนคาบสัปดาห์ที่ 3</h2>
+<ol class="steps">
+<li>ผังงาน ตาราง input–process–output และ pseudocode ของโจทย์ใน 2.1</li>
+<li>สคริปต์ week02_leastcloud.js ที่ปรับให้ใช้กับภาพ Sentinel-2 (<code>COPERNICUS/S2_SR_HARMONIZED</code>) โดยค้นใน Docs ว่าต้องเปลี่ยนชื่อ property ของเมฆเป็นอะไร</li>
+<li>คำตอบจากข้อ 2.2 และ 2.4 พร้อมภาพหน้าจอ Console และ Profiler</li>
+<li>ส่ง script link (ปุ่ม Get Link) และไฟล์ผังงานเป็น PDF หรือ PNG</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:0">เตรียมตัวสัปดาห์ที่ 3</h3>
+<p>JavaScript I: ไวยากรณ์ ตัวดำเนินการ และนิพจน์ ให้ทบทวนว่าในสคริปต์ 2.3 มีตัวแปรกี่ตัว แต่ละตัวเก็บข้อมูลชนิดใด (ข้อความ ตัวเลข หรือ object ของ GEE)</p>
+<div class="refs">
+<h3>เอกสารอ้างอิง</h3>
+<p>พิสุทธิ นาคหมื่นไวย. (2567). <i>การประยุกต์ใช้ Google Earth Engine (GEE) เพื่องานด้านการจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อม</i> [เอกสารประกอบการอบรม Lecture Day 1 และ Practice Day 1]. Geo-Informatics in Resource and Environment Research and Training Center.</p>
+<p>Amani, M., Ghorbanian, A., Ahmadi, S. A., Kakooei, M., Moghimi, A., Mirmazloumi, S. M., Moghaddam, S. H. A., Mahdavi, S., Ghahremanloo, M., Parsian, S., Wu, Q., &amp; Brisco, B. (2020). Google Earth Engine cloud computing platform for remote sensing big data applications: A comprehensive review. <i>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 13</i>, 5326–5350. <a href="https://doi.org/10.1109/JSTARS.2020.3021052">https://doi.org/10.1109/JSTARS.2020.3021052</a></p>
+<p>Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., &amp; Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <i>Remote Sensing of Environment, 202</i>, 18–27. <a href="https://doi.org/10.1016/j.rse.2017.06.031">https://doi.org/10.1016/j.rse.2017.06.031</a></p>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">412243 การเขียนโปรแกรมคอมพิวเตอร์สำหรับระบบสารสนเทศภูมิศาสตร์ (Computer Programming for GIS) · หลักสูตรภูมิศาสตร์และภูมิสารสนเทศ มหาวิทยาลัยราชภัฏนครราชสีมา · สัปดาห์ที่ 2</div></footer>
+
+<script>
+{
+const Q=[
+['ใน GEE การคำนวณภาพเกิดขึ้นเมื่อใด',['ทันทีที่ประกาศตัวแปร var','เมื่อขอผลลัพธ์ผ่าน print, Map.addLayer หรือ Export','เมื่อกด Save'],1,'GEE สร้างคำสั่งไว้ก่อน และคำนวณจริงเมื่อมีการขอผลลัพธ์เท่านั้น'],
+['หน่วยใดใช้วัดปริมาณการคำนวณของ GEE',['EECU','GB','EPSG'],0,'Earth Engine Compute Unit (EECU) เป็นหน่วยกลางของพลังประมวลผล'],
+['สัญลักษณ์รูปสี่เหลี่ยมด้านขนานในผังงานหมายถึงอะไร',['การตัดสินใจ','การรับข้อมูลหรือแสดงผล','จุดเริ่มต้น'],1,'Input/Output ใช้รูปสี่เหลี่ยมด้านขนาน ส่วน Decision ใช้รูปข้าวหลามตัด'],
+["filterDate('2025-01-01', '2025-05-01') ได้ภาพถึงวันใด",['1 พฤษภาคม 2025','30 เมษายน 2025','31 พฤษภาคม 2025'],1,'วันสิ้นสุดของ filterDate ไม่ถูกรวม จึงได้ถึงวันที่ 30 เมษายน'],
+['ee.Geometry.BBox(...) จัดเป็นส่วนใดใน API Reference',['Class','Sub-constructor','Method'],1,'BBox เป็น sub-constructor ที่สร้าง geometry แบบสี่เหลี่ยม'],
+['ขั้นแรกของการวิเคราะห์ปัญหาคืออะไร',['เขียนโค้ดทันที','กำหนดผลลัพธ์ที่ต้องการ','เลือกสีของแผนที่'],1,'เริ่มจากผลลัพธ์ที่ต้องการ แล้วย้อนหาข้อมูลนำเข้าและวิธีประมวลผล']
+];
+const qz=document.getElementById('qz');
+const score=document.getElementById('score');
+let done={};
+const render=()=>{
+qz.innerHTML=Q.map((q,i)=>'<div class="q"><p>'+(i+1)+'. '+q[0]+'</p><div class="opts">'+q[1].map((o,j)=>'<button type="button" id="q'+i+'o'+j+'" data-q="'+i+'" data-o="'+j+'">'+o+'</button>').join('')+'</div><div class="fb" id="fb'+i+'" aria-live="polite"></div></div>').join('');
+done={};score.textContent='ตอบแล้ว 0 จาก 6 ข้อ';
+};
+qz.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+const i=+b.dataset.q,j=+b.dataset.o;if(i in done)return;
+const ok=Q[i][2]===j;done[i]=ok;
+b.classList.add(ok?'ok':'no');
+if(!ok)document.getElementById('q'+i+'o'+Q[i][2]).classList.add('ok');
+document.getElementById('fb'+i).textContent=(ok?'ถูกต้อง: ':'ยังไม่ถูก: ')+Q[i][3];
+const n=Object.keys(done).length,c=Object.values(done).filter(Boolean).length;
+score.textContent='ตอบแล้ว '+n+' จาก 6 ข้อ · ถูก '+c+' ข้อ';
+});
+document.getElementById('reset').addEventListener('click',render);
+render();
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+const txt=btn.parentElement.querySelector('pre').innerText;
+try{await navigator.clipboard.writeText(txt);btn.textContent='คัดลอกแล้ว'}catch(err){btn.textContent='คัดลอกไม่ได้ ให้เลือกข้อความเอง'}
+setTimeout(()=>{btn.textContent='คัดลอก'},1800);
+}));
+}
+</script>
+</body>
+</html>
