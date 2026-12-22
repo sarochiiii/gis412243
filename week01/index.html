@@ -45,7 +45,7 @@ nav.toc a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;colo
 nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);outline:2px solid var(--teal2)}
 @media(max-width:899px){nav.toc{position:static}}
 section+section{border-top:1px solid var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2vw,24px);align-items:start}
 .phases{display:flex;width:100%;border-radius:10px;overflow:hidden;margin:14px 0 8px}
 .phases div{padding:12px 14px;color:#fff;font-size:15px;line-height:1.35}
 .phases small{display:block;opacity:.85;font-size:13px}
@@ -155,7 +155,7 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <p>RS คือการได้มาซึ่งข้อมูลของวัตถุหรือพื้นผิวโลกโดยไม่สัมผัสโดยตรง ผ่านเซนเซอร์ (sensor) ที่ติดตั้งบนแท่นวาง (platform) ระดับพื้นดิน อากาศยาน หรืออวกาศ เซนเซอร์แบ่งเป็น passive ที่อาศัยพลังงานจากดวงอาทิตย์ เช่น Landsat และ Sentinel-2 และ active ที่ส่งพลังงานเอง เช่น เรดาร์ของ Sentinel-1</p>
 </div>
 <div>
-<h3 style="margin-top:0">Geographic information system</h3>
+<h3>Geographic information system</h3>
 <p>GIS คือระบบคอมพิวเตอร์ที่ใช้สร้าง จัดเก็บ วิเคราะห์ จัดการ และแสดงผลข้อมูลเชิงพื้นที่ทุกประเภท โดยแยกข้อมูลเป็นชั้น (layer) ที่ซ้อนทับกันบนระบบพิกัดเดียวกัน ดังภาพด้านบน</p>
 <div class="scroll"><table>
 <thead><tr><th>แท่นวาง</th><th>จุดเด่น</th><th>ข้อจำกัด</th></tr></thead>
@@ -179,7 +179,7 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 </tbody></table></div>
 </div>
 <div>
-<h3 style="margin-top:0">ส่วนประกอบของ ESRI Shapefile</h3>
+<h3>ส่วนประกอบของ ESRI Shapefile</h3>
 <div class="scroll"><table>
 <thead><tr><th>ไฟล์</th><th>หน้าที่</th></tr></thead>
 <tbody>
@@ -336,7 +336,7 @@ Map.addLayer(s2, {bands: [<span class="c2">'B4'</span>, <span class="c2">'B3'</s
 </ol>
 </div>
 <div>
-<h3 style="margin-top:0">เตรียมตัวสัปดาห์ที่ 2</h3>
+<h3>เตรียมตัวสัปดาห์ที่ 2</h3>
 <p>สถาปัตยกรรม GEE การวิเคราะห์ปัญหา และผังงาน ให้ลองเขียนขั้นตอนเป็นภาษาไทยว่า “ถ้าต้องหาภาพ Landsat ที่มีเมฆน้อยที่สุดของจังหวัดนครราชสีมา ต้องทำอะไรบ้าง ตามลำดับใด”</p>
 <div class="refs">
 <h3>เอกสารอ้างอิง</h3>
