@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>412243 สัปดาห์ที่ 1</title>
+<meta name="claude:search" content="บทเรียนสัปดาห์ที่ 1 วิชา 412243 Computer Programming for GIS ปูพื้นฐานภูมิสารสนเทศ remote sensing ความละเอียดภาพ raster vector ระบบพิกัด คอมพิวเตอร์ big data และขั้นตอนสมัคร Google Earth Engine พร้อมแบบทดสอบ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
@@ -66,18 +67,8 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.92em;overflow-wrap:anywher
 .flow .st{border:2px solid var(--teal2);border-radius:12px;padding:12px;text-align:center;background:var(--bg)}
 .flow .ar{text-align:center;font-size:22px;color:var(--teal2)}
 .flow .srv{background:var(--teal);color:#eef6f3;border-color:var(--teal)}
-.ed{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;grid-template-rows:auto 120px;gap:4px;border:2px solid var(--line);border-radius:12px;padding:4px;margin:12px 0;font-size:14px}
-.ed div{border-radius:8px;padding:10px;background:var(--panel)}
-.ed .m{grid-column:1/-1;background:linear-gradient(135deg,#7fb37a,#c9b46a 55%,#6aa6d6);color:#12201d;font-weight:600}
-.ed .c{background:var(--code);color:#d9efe9;font-family:"IBM Plex Mono",monospace}
 ol.steps{padding-left:22px;margin:8px 0 0}
 ol.steps li{margin-bottom:8px;padding-left:4px}
-.codebox{position:relative;margin:10px 0 16px}
-.codebox pre{background:var(--code);color:#d9efe9;border-radius:12px;padding:16px;padding-top:44px;margin:0;font:14px/1.6 "IBM Plex Mono",monospace}
-.codebox .lab{position:absolute;top:10px;left:16px;font-size:13px;color:#9fc7bd}
-.copy{position:absolute;top:6px;right:8px;min-height:32px;padding:4px 12px;border-radius:8px;border:1px solid #3c615b;background:#163330;color:#e6f5ef;font:14px "Noto Sans Thai",sans-serif;cursor:pointer}
-.copy:focus-visible{outline:2px solid var(--ochre)}
-.c1{color:#8fb9ad}.c2{color:#f2c46d}.c3{color:#9dd3ff}
 .note{border-left:4px solid var(--ochre);padding:8px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:12px 0}
 .faq{display:grid;gap:8px;margin:8px 0 4px}
 .faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -86,6 +77,15 @@ ol.steps li{margin-bottom:8px;padding-left:4px}
 .faq summary:focus-visible{outline:2px solid var(--teal2)}
 .faq details>div{padding:2px 16px 6px}
 .faq a{color:light-dark(#1f6f6b,#7fd0c4)}
+.demo{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(14px,3vw,32px);align-items:center;margin:8px 0 14px}
+.demo canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:12px;display:block}
+@media(max-width:700px){.demo{grid-template-columns:minmax(0,1fr)}}
+ul.steps li{margin-bottom:6px}
+.reg{list-style:none;counter-reset:r;padding:0;margin:10px 0 0}
+.reg li{counter-increment:r;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.reg li::before{content:counter(r);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#eef6f3;font-weight:700;font-size:18px}
+.reg p{margin:2px 0 0}
+main a{color:light-dark(#1f6f6b,#7fd0c4);overflow-wrap:anywhere}
 .quiz{display:grid;gap:14px}
 .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .q p{font-weight:600;margin-bottom:8px}
@@ -101,7 +101,7 @@ ol.steps li{margin-bottom:8px;padding-left:4px}
 .refs p{padding-left:2em;text-indent:-2em;font-size:15px;max-width:none}
 footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 @media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.ipo{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.flow .ar{transform:rotate(90deg)}.ed{grid-template-columns:1fr;grid-template-rows:auto}.ed .m{min-height:90px}.phases{flex-direction:column}table{font-size:13px}th,td{padding:7px 5px}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.flow .ar{transform:rotate(90deg)}.phases{flex-direction:column}table{font-size:13px}th,td{padding:7px 5px}}
 @media(prefers-reduced-motion:no-preference){.sat{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
 </style>
 </head>
@@ -112,12 +112,13 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <div>
 <div class="code-id">412243 Computer Programming for GIS · สัปดาห์ที่ 1 จาก 15</div>
 <h1><span class="nw">แนะนำรายวิชา</span> <span class="nw">การเขียนโปรแกรม</span><wbr><span class="nw">คอมพิวเตอร์</span><wbr><span class="nw">สำหรับ</span><wbr><span class="nw">ระบบสารสนเทศ</span><wbr><span class="nw">ภูมิศาสตร์</span></h1>
-<p style="margin-top:14px">ภาคเรียนนี้ใช้ภาษา JavaScript บน Google Earth Engine (GEE) ตลอด 15 สัปดาห์ สัปดาห์แรกวางพื้นฐานว่าข้อมูลภูมิสารสนเทศคืออะไร คอมพิวเตอร์ประมวลผลข้อมูลอย่างไร และเตรียมบัญชี GEE ให้พร้อมสำหรับปฏิบัติการ</p>
+<p style="margin-top:14px">ภาคเรียนนี้ใช้ภาษา JavaScript บน Google Earth Engine (GEE) ตลอด 15 สัปดาห์ สัปดาห์แรกยังไม่เขียนโปรแกรม แต่ปูพื้นฐานว่าข้อมูลดาวเทียมเกิดขึ้นได้อย่างไร คอมพิวเตอร์ประมวลผลข้อมูลอย่างไร เหตุใดจึงต้องใช้ cloud แล้วจบด้วยการสมัครใช้งาน GEE</p>
 <ul class="obj">
 <li><b>1</b><span>อธิบายความหมายและองค์ประกอบของ remote sensing และ GIS</span></li>
-<li><b>2</b><span>จำแนกข้อมูล raster กับ vector และระบุระบบพิกัด (CRS/EPSG) ที่ใช้ในประเทศไทย</span></li>
-<li><b>3</b><span>อธิบายกระบวนการ input–process–output และการทำงานแบบ client–server ของ GEE</span></li>
-<li><b>4</b><span>ลงทะเบียน GEE และรันสคริปต์แรกใน Code Editor ได้</span></li>
+<li><b>2</b><span>เปรียบเทียบความละเอียดของภาพดาวเทียม 4 ด้าน และเลือกให้เหมาะกับงาน</span></li>
+<li><b>3</b><span>จำแนกข้อมูล raster กับ vector และระบุระบบพิกัด (CRS/EPSG) ที่ใช้ในประเทศไทย</span></li>
+<li><b>4</b><span>อธิบายการทำงานของคอมพิวเตอร์ และเหตุผลที่ข้อมูลดาวเทียมต้องประมวลผลบน cloud</span></li>
+<li><b>5</b><span>สมัคร GEE ด้วยบัญชีของตนเอง และลงทะเบียน Cloud project แบบ noncommercial ได้</span></li>
 </ul>
 </div>
 <div class="fig" aria-label="ภาพชั้นข้อมูลภูมิสารสนเทศซ้อนกันเหนือพื้นผิวโลก"><svg id="stack" viewBox="0 0 620 450" preserveAspectRatio="xMidYMid meet" role="img"></svg></div>
@@ -125,7 +126,7 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 </header>
 
 <nav class="toc" aria-label="สารบัญ"><div class="scroll">
-<a href="../">← หน้ารายวิชา</a><a href="#course">ภาพรวมรายวิชา</a><a href="#geo">ภูมิสารสนเทศ</a><a href="#data">Raster และ Vector</a><a href="#crs">ระบบพิกัด</a><a href="#computer">การทำงานของคอมพิวเตอร์</a><a href="#bigdata">Big data และ GEE</a><a href="#gee-faq">ถาม–ตอบ GEE</a><a href="#lab">ปฏิบัติการ</a><a href="#quiz">แบบทดสอบ</a><a href="#hw">การบ้าน</a>
+<a href="../">← หน้ารายวิชา</a><a href="#course">ภาพรวมรายวิชา</a><a href="#geo">ภูมิสารสนเทศ</a><a href="#res">ความละเอียดภาพ</a><a href="#data">Raster และ Vector</a><a href="#crs">ระบบพิกัด</a><a href="#computer">คอมพิวเตอร์และ cloud</a><a href="#bigdata">Big data</a><a href="#gee">รู้จัก GEE</a><a href="#gee-faq">ถาม–ตอบ GEE</a><a href="#register">สมัคร GEE</a><a href="#quiz">แบบทดสอบ</a><a href="#hw">การบ้าน</a>
 </div></nav>
 
 <main>
@@ -157,7 +158,7 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <section class="band" id="geo"><div class="wrap two">
 <div>
 <h2><span class="nw">ภูมิสารสนเทศ</span>รวมการได้มา การจัดการ และการวิเคราะห์ข้อมูลเชิงพื้นที่</h2>
-<p>เทคโนโลยีภูมิสารสนเทศ (geoinformatics) เป็นศาสตร์สหวิทยาการที่ใช้เทคโนโลยีสนับสนุนการรวบรวม วิเคราะห์ และแสดงผลข้อมูลเชิงพื้นที่ องค์ประกอบหลักที่ใช้ในรายวิชานี้มีสองส่วน คือ remote sensing (RS) และ geographic information system (GIS)</p>
+<p>เทคโนโลยีภูมิสารสนเทศ (geoinformatics) เป็นศาสตร์สหวิทยาการที่ใช้เทคโนโลยีสนับสนุนการรวบรวม วิเคราะห์ และแสดงผลข้อมูลเชิงพื้นที่ องค์ประกอบหลักมีสามส่วน คือ remote sensing (RS) ใช้เก็บข้อมูลจากระยะไกล geographic information system (GIS) ใช้จัดการและวิเคราะห์ข้อมูล และ global navigation satellite system (GNSS) ใช้ระบุตำแหน่งบนพื้นโลก รายวิชานี้เน้นสองส่วนแรก</p>
 <h3>Remote sensing</h3>
 <p>RS คือการได้มาซึ่งข้อมูลของวัตถุหรือพื้นผิวโลกโดยไม่สัมผัสโดยตรง ผ่านเซนเซอร์ (sensor) ที่ติดตั้งบนแท่นวาง (platform) ระดับพื้นดิน อากาศยาน หรืออวกาศ เซนเซอร์แบ่งเป็น passive ที่อาศัยพลังงานจากดวงอาทิตย์ เช่น Landsat และ Sentinel-2 และ active ที่ส่งพลังงานเอง เช่น เรดาร์ของ Sentinel-1</p>
 </div>
@@ -171,6 +172,45 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <tr><td>ดาวเทียม</td><td>ครอบคลุมพื้นที่กว้าง ติดตามได้ต่อเนื่อง</td><td>รายละเอียดเชิงพื้นที่จำกัด อายุใช้งาน</td></tr>
 </tbody></table></div>
 </div>
+</div></section>
+
+<section class="band" id="res"><div class="wrap">
+<h2>ภาพดาวเทียมเริ่มจากพลังงาน แล้วกลายเป็นตัวเลขในแต่ละ pixel</h2>
+<div class="ipo">
+<div><b>1 แหล่งพลังงาน</b>ดวงอาทิตย์ (passive) หรือตัวเซนเซอร์เอง (active) ส่งคลื่นแม่เหล็กไฟฟ้า</div>
+<div><b>2 พื้นผิวโลก</b>น้ำ พืช ดิน และอาคารสะท้อนแต่ละช่วงคลื่นไม่เท่ากัน</div>
+<div><b>3 เซนเซอร์</b>วัดพลังงานที่สะท้อนกลับ แยกเป็นช่วงคลื่นที่เรียกว่า band</div>
+<div><b>4 ข้อมูลภาพ</b>บันทึกเป็นตัวเลข digital number (DN) หนึ่งค่าต่อ pixel ต่อ band</div>
+</div>
+<p>เพราะวัตถุแต่ละชนิดสะท้อนพลังงานต่างกัน เราจึงใช้ตัวเลขเหล่านี้แยกชนิดสิ่งปกคลุมดินได้ เช่น พืชสีเขียวดูดกลืนช่วงคลื่นสีแดง แต่สะท้อน near-infrared สูง ส่วนน้ำดูดกลืน near-infrared เกือบทั้งหมด</p>
+<h3>ความละเอียดของภาพมี 4 ด้าน</h3>
+<div class="scroll"><table>
+<thead><tr><th>ความละเอียด</th><th>คำถามที่ตอบ</th><th>ตัวอย่าง</th></tr></thead>
+<tbody>
+<tr><td>Spatial (เชิงพื้นที่)</td><td>1 pixel กว้างกี่เมตรบนพื้นดิน</td><td>pixel 10 m เห็นแปลงนา ส่วน 250 m เห็นเพียงภาพรวมระดับตำบลหรืออำเภอ</td></tr>
+<tr><td>Spectral (เชิงคลื่น)</td><td>แยกช่วงคลื่นได้กี่ band และแคบเพียงใด</td><td>band มากช่วยแยกชนิดพืชพรรณได้ดีขึ้น</td></tr>
+<tr><td>Radiometric (เชิงรังสี)</td><td>แยกระดับความเข้มได้กี่ระดับ</td><td>8 bit = 256 ระดับ, 12 bit = 4,096 ระดับ</td></tr>
+<tr><td>Temporal (เชิงเวลา)</td><td>กลับมาถ่ายที่เดิมทุกกี่วัน</td><td>น้ำท่วมต้องการภาพถี่กว่างานติดตามเมืองรายปี</td></tr>
+</tbody></table></div>
+<h3>ลองเปลี่ยนขนาด pixel ของพื้นที่เดียวกัน</h3>
+<div class="demo">
+<canvas id="pix" width="300" height="300" role="img" aria-label="ภาพจำลองพื้นที่ 3 × 3 กิโลเมตร แสดงตามขนาด pixel ที่เลือก"></canvas>
+<div>
+<div class="opts" id="pixb" role="group" aria-label="เลือกขนาด pixel"><button type="button" id="px10" data-m="10">10 m</button><button type="button" id="px30" data-m="30">30 m</button><button type="button" id="px250" data-m="250">250 m</button></div>
+<p id="pixt" aria-live="polite" style="margin-top:12px"></p>
+<p style="color:var(--mute);font-size:15px">ภาพจำลองพื้นที่ 3 × 3 km มีแม่น้ำ ถนน แปลงเกษตร และเมือง ไม่ใช่ภาพดาวเทียมจริง</p>
+</div>
+</div>
+<h3>เปรียบเทียบดาวเทียมที่ใช้บ่อย</h3>
+<div class="scroll"><table>
+<thead><tr><th>ดาวเทียม</th><th class="n">Pixel (m)</th><th class="n">จำนวน band</th><th class="n">Bit</th><th class="n">ถ่ายซ้ำ</th></tr></thead>
+<tbody>
+<tr><td>Landsat 9</td><td class="n">15 / 30 / 100</td><td class="n">11</td><td class="n">14</td><td class="n">16 วัน</td></tr>
+<tr><td>Sentinel-2</td><td class="n">10 / 20 / 60</td><td class="n">13</td><td class="n">12</td><td class="n">5 วัน*</td></tr>
+<tr><td>MODIS</td><td class="n">250 / 500 / 1,000</td><td class="n">36</td><td class="n">12</td><td class="n">1–2 วัน</td></tr>
+</tbody></table></div>
+<p style="font-size:15px;color:var(--mute);margin-top:8px">* เมื่อใช้ดาวเทียมสองดวงร่วมกัน · Landsat 8 และ 9 ร่วมกันถ่ายซ้ำทุก 8 วัน · ข้อมูล Sentinel-2 จาก Drusch et al. (2012)</p>
+<div class="note">ไม่มีดาวเทียมดวงใดดีที่สุดทุกด้าน การเลือกข้อมูลจึงเริ่มจากคำถามว่า วัตถุที่สนใจมีขนาดเท่าใด และเปลี่ยนแปลงเร็วเพียงใด</div>
 </div></section>
 
 <section class="band" id="data"><div class="wrap two">
@@ -196,7 +236,7 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <tr><td><code>.prj</code></td><td>ระบบพิกัดของชั้นข้อมูล</td></tr>
 <tr><td><code>.cpg</code></td><td>การเข้ารหัสอักขระ จำเป็นเมื่อมีภาษาไทย</td></tr>
 </tbody></table></div>
-<div class="note">ข้อจำกัดที่พบบ่อย: ขนาดไฟล์ไม่เกิน 2 GB และชื่อฟิลด์ยาวไม่เกิน 10 ตัวอักษร เมื่อส่ง shapefile ขึ้น GEE Asset ต้องอัปโหลดไฟล์ที่จำเป็นพร้อมกัน</div>
+<div class="note">ข้อจำกัดที่พบบ่อย: ขนาดไฟล์ไม่เกิน 2 GB และชื่อฟิลด์ยาวไม่เกิน 10 ตัวอักษร เมื่อคัดลอกหรือส่ง shapefile ให้ผู้อื่น ต้องส่งไฟล์ทุกนามสกุลไปพร้อมกัน</div>
 </div>
 </div></section>
 
@@ -205,7 +245,7 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <h2>ข้อมูลทุกชั้นต้องระบุระบบพิกัดอ้างอิงเสมอ</h2>
 <p>ระบบพิกัดอ้างอิง (coordinate reference system, CRS) ประกอบด้วยพื้นหลักฐาน (datum) และเส้นโครงแผนที่ (projection) ซอฟต์แวร์ GIS แปลงชั้นข้อมูลต่างระบบให้แสดงร่วมกันได้ (projection on the fly) แต่การวิเคราะห์ระยะทางและพื้นที่ควรทำในระบบพิกัดฉาก เช่น UTM</p>
 <p>ระยะโดยประมาณบนเส้นศูนย์สูตร: 1 องศา ≈ 111 km, 1 arc-second ≈ 30.86 m และ 1/3 arc-second ≈ 10 m</p>
-<div class="note"><b>Scale ใน GEE</b> หมายถึงความละเอียดของ pixel ที่ใช้คำนวณผลลัพธ์ เช่น <code>scale: 30</code> คือคำนวณที่ 30 m ต่างจากโปรแกรม GIS ทั่วไปตรงที่ GEE กำหนด scale จากผลลัพธ์ที่ร้องขอ ไม่ใช่จากข้อมูลนำเข้า</div>
+<div class="note">เส้นลองจิจูด 102°E แบ่ง UTM Zone 47N กับ 48N และพาดผ่านจังหวัดนครราชสีมา ตัวเมืองนครราชสีมา (ประมาณ 102.1°E) อยู่ใน Zone 48N ส่วนอำเภอปากช่อง (ประมาณ 101.4°E) อยู่ใน Zone 47N จึงควรตรวจลองจิจูดของพื้นที่ศึกษาก่อนเลือก EPSG</div>
 </div>
 <div class="scroll"><table>
 <thead><tr><th>ระบบพิกัด</th><th>Datum</th><th class="n">EPSG</th></tr></thead>
@@ -231,16 +271,23 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <div>
 <h3>ภาษาโปรแกรมแปลเป็นคำสั่งเครื่องได้สองแบบ</h3>
 <p><b>Compiler</b> แปลโปรแกรมทั้งหมดเป็นไฟล์ที่รันได้ก่อน เช่น C และ C++ ส่วน <b>interpreter</b> แปลและทำงานทีละคำสั่งขณะรัน เช่น Python และ JavaScript ทำให้ทดลองและแก้ไขโค้ดได้เร็ว</p>
-<p>GEE Code Editor ใช้ JavaScript มาตรฐาน ECMAScript 5 (ES5) จึงประกาศตัวแปรด้วย <code>var</code> และเขียนฟังก์ชันด้วย <code>function</code> ในรายวิชานี้</p>
+<p>โปรแกรมคือชุดคำสั่งที่เรียงลำดับไว้ให้คอมพิวเตอร์ทำตาม รายวิชานี้จะเริ่มเรียนไวยากรณ์ของภาษา JavaScript ในสัปดาห์ที่ 3</p>
 </div>
 <div>
-<h3>GEE ทำงานแบบ client–server</h3>
+<h3>การประมวลผลบน cloud ส่งคำสั่งไปหาข้อมูล</h3>
 <div class="flow">
-<div class="st">Code Editor<br><small>เบราว์เซอร์ (client)</small></div><div class="ar" aria-hidden="true">→</div>
-<div class="st srv">Google servers<br><small>ประมวลผลข้อมูล</small></div><div class="ar" aria-hidden="true">→</div>
-<div class="st">แผนที่ Console Tasks<br><small>ผลลัพธ์กลับมาที่ client</small></div>
+<div class="st">เครื่องของเรา<br><small>ส่งคำสั่ง (client)</small></div><div class="ar" aria-hidden="true">→</div>
+<div class="st srv">Cloud server<br><small>เก็บข้อมูลและคำนวณ</small></div><div class="ar" aria-hidden="true">→</div>
+<div class="st">เครื่องของเรา<br><small>รับเฉพาะผลลัพธ์</small></div>
 </div>
-<p>โค้ดที่เราเขียนเป็นเพียงคำสั่ง ข้อมูลภาพหลาย petabyte ไม่ได้ถูกดาวน์โหลดมาที่เครื่องของเรา Google เป็นผู้คำนวณแล้วส่งเฉพาะ tile แผนที่หรือค่าที่ร้องขอกลับมา</p>
+<div class="scroll"><table>
+<thead><tr><th>ประเด็น</th><th>เครื่องส่วนตัว</th><th>Cloud</th></tr></thead>
+<tbody>
+<tr><td>ข้อมูล</td><td>ดาวน์โหลดมาเก็บเอง</td><td>อยู่บน server แล้ว</td></tr>
+<tr><td>กำลังคำนวณ</td><td>จำกัดที่ CPU และ RAM ของเครื่อง</td><td>แบ่งงานให้หลายเครื่องทำพร้อมกัน</td></tr>
+<tr><td>อินเทอร์เน็ต</td><td>ใช้ตอนดาวน์โหลด</td><td>ต้องเชื่อมต่อขณะใช้งาน</td></tr>
+<tr><td>ข้อจำกัด</td><td>พื้นที่ดิสก์และเวลา</td><td>โควตาและเงื่อนไขของผู้ให้บริการ</td></tr>
+</tbody></table></div>
 </div>
 </div>
 </div></section>
@@ -249,7 +296,10 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <div>
 <h2>ข้อมูลดาวเทียมเป็น big data ที่เครื่องส่วนตัวประมวลผลไม่ไหว</h2>
 <p>Big data คือชุดข้อมูลขนาดใหญ่และซับซ้อนเกินกว่าวิธีประมวลผลแบบเดิมจะรองรับได้ ความท้าทายไม่ได้อยู่ที่ปริมาณเท่านั้น แต่รวมถึงความเร็ว ความหลากหลาย และความน่าเชื่อถือของข้อมูล</p>
-<p>ภาพดาวเทียมจัดเป็น data cube ที่มีสามมิติ คือ x, y และเวลา เช่น ภาพ Landsat ของพื้นที่เดียวกันหลายร้อยวันที่ GEE รวบรวมไว้ใน Data Catalog และให้บริการประมวลผลบน cloud สำหรับงานวิจัยและการศึกษาโดยไม่เสียค่าใช้จ่าย</p>
+<h3>Data cube: เรียงภาพตามเวลา</h3>
+<p>เมื่อนำภาพของพื้นที่เดียวกันจากหลายวันมาซ้อนกัน จะได้ data cube ที่มีแกน x, y และเวลา จึงถามได้ทั้ง “วันนี้พื้นที่ใดมีน้ำ” และ “จุดนี้เปลี่ยนไปอย่างไรใน 10 ปี”</p>
+<h3>Analysis ready data (ARD): ข้อมูลที่พร้อมวิเคราะห์</h3>
+<p>ภาพดิบมีความคลาดเคลื่อนจากบรรยากาศ ตำแหน่ง และเมฆ ภาพต่างวันจึงเทียบกันตรง ๆ ไม่ได้ ARD คือข้อมูลที่ผ่านการแก้ไขเชิงเรขาคณิตและเชิงรังสี พร้อมระบุ pixel ที่คุณภาพต่ำไว้แล้ว ผู้ใช้จึงเริ่มวิเคราะห์ได้เร็วขึ้น (Dwyer et al., 2018)</p>
 </div>
 <div class="scroll"><table>
 <thead><tr><th>คุณลักษณะ</th><th>ตัวอย่างในงานภูมิสารสนเทศ</th></tr></thead>
@@ -260,6 +310,31 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <tr><td>Veracity (ความน่าเชื่อถือ)</td><td>เมฆ เงา และความคลาดเคลื่อนของเซนเซอร์</td></tr>
 <tr><td>Value (คุณค่า)</td><td>แผนที่การใช้ที่ดิน น้ำท่วม ภัยแล้ง และป่าไม้</td></tr>
 </tbody></table></div>
+</div></section>
+
+<section class="band" id="gee"><div class="wrap">
+<h2>GEE รวมคลังข้อมูล กำลังประมวลผล และชุดคำสั่งไว้ในที่เดียว</h2>
+<p>Google Earth Engine (GEE) เป็นแพลตฟอร์ม cloud สำหรับวิเคราะห์ข้อมูลเชิงพื้นที่ในระดับโลก (Gorelick et al., 2017) ใช้งานผ่านเบราว์เซอร์ จึงไม่ต้องติดตั้งโปรแกรมหรือดาวน์โหลดภาพมาเก็บเอง</p>
+<div class="ipo" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+<div><b>คลังข้อมูล</b>ภาพ Landsat, Sentinel, MODIS ข้อมูลภูมิอากาศ ภูมิประเทศ และอื่น ๆ ขนาดรวมระดับ petabyte</div>
+<div><b>กำลังประมวลผล</b>แบ่งงานคำนวณให้ server ของ Google ทำพร้อมกัน</div>
+<div><b>ชุดคำสั่ง (API)</b>ฟังก์ชันด้าน GIS และ remote sensing ที่เราจะเรียกใช้ด้วยการเขียนโปรแกรม</div>
+</div>
+<div class="two">
+<div>
+<h3>งานที่นิยมใช้ GEE</h3>
+<p>Kumar และ Mutanga (2018) ทบทวนบทความ 300 เรื่อง พบการประยุกต์ใช้มากที่สุดในกลุ่มป่าไม้และพืชพรรณ กับกลุ่มการใช้ที่ดินและสิ่งปกคลุมดิน นอกจากนี้ยังใช้ในงานน้ำท่วม ภัยแล้ง เกษตรกรรม และการขยายตัวของเมือง</p>
+</div>
+<div>
+<h3>ข้อจำกัดที่ควรรู้ก่อนใช้</h3>
+<ul class="steps" style="padding-left:22px;margin:0">
+<li>ต้องมีอินเทอร์เน็ตตลอดการใช้งาน</li>
+<li>ใช้ฟรีเฉพาะงาน noncommercial เช่น การเรียน การสอน และการวิจัยทางวิชาการ</li>
+<li>มีโควตาประมวลผลรายเดือนต่อ project</li>
+<li>ผลลัพธ์ยังต้องตรวจสอบความถูกต้องกับข้อมูลภาคสนามหรือข้อมูลอ้างอิงเสมอ</li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section class="band" id="gee-faq"><div class="wrap">
@@ -291,72 +366,61 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <div class="note">ที่มา: แปลและเรียบเรียงจาก Google Earth Engine, <a href="https://earthengine.google.com/faq/" target="_blank" rel="noopener">FAQ</a> เฉพาะ 14 ข้อแรก</div>
 </div></section>
 
-<section class="band" id="lab"><div class="wrap">
-<h2>ปฏิบัติการ: ลงทะเบียน GEE และรันสคริปต์แรก</h2>
-<div class="two">
-<div>
-<h3>ขั้นตอนที่ 1 ลงทะเบียน</h3>
-<ol class="steps">
-<li>เข้า <a href="https://code.earthengine.google.com">code.earthengine.google.com</a> ด้วยบัญชี Google ของตนเอง</li>
-<li>สร้าง Google Cloud project ใหม่ และเลือกการใช้งานแบบ noncommercial (การศึกษา)</li>
-<li>ตั้ง Project ID เช่น <code>ee-ชื่อผู้ใช้-gis412243</code> <b>ตั้งแล้วแก้ไขไม่ได้</b></li>
-<li>เมื่อเข้า Code Editor ได้ ให้สร้าง repository ชื่อ <code>412243</code> ในแท็บ Scripts</li>
+<section class="band" id="register"><div class="wrap">
+<h2>ปฏิบัติการ: สมัคร Google Earth Engine</h2>
+<p>การสมัครคือการนำ Google Cloud project ของเราไปลงทะเบียนใช้ GEE จึงมีสามสิ่งที่ต้องแยกให้ออก</p>
+<div class="flow">
+<div class="st"><b>บัญชี Google</b><br><small>ระบุว่าเราเป็นใคร</small></div><div class="ar" aria-hidden="true">→</div>
+<div class="st"><b>Cloud project</b><br><small>พื้นที่ทำงานที่ใช้นับโควตา</small></div><div class="ar" aria-hidden="true">→</div>
+<div class="st srv"><b>ลงทะเบียน GEE</b><br><small>แจ้งวัตถุประสงค์การใช้งาน</small></div>
+</div>
+<h3>เตรียมก่อนเริ่ม</h3>
+<ul class="steps" style="padding-left:22px;margin:0 0 8px">
+<li>บัญชี Google ของตนเองที่เข้าอีเมลได้ และออกจากบัญชีอื่นในเบราว์เซอร์ก่อน</li>
+<li>ชื่อ Project ID ที่คิดไว้ 2–3 ชื่อ เผื่อชื่อซ้ำกับผู้อื่น</li>
+</ul>
+<h3>ขั้นตอนการสมัคร</h3>
+<ol class="reg">
+<li><div><b>สร้าง Cloud project</b><p>เข้า <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com/projectcreate</a> ลงชื่อเข้าใช้ด้วยบัญชี Google ของตนเอง ถ้าเข้าครั้งแรก ให้อ่านข้อกำหนดการใช้บริการก่อนยอมรับ</p></div></li>
+<li><div><b>ตั้งชื่อและ Project ID</b><p>Project ID ยาว 6–30 ตัวอักษร ใช้ได้เฉพาะ a–z ตัวพิมพ์เล็ก ตัวเลข และขีดกลาง ต้องขึ้นต้นด้วยตัวอักษรและห้ามลงท้ายด้วยขีดกลาง เช่น <code>gis412243-mango27</code> <strong>สร้างแล้วแก้ไขไม่ได้</strong> และไม่ควรใส่รหัสนักศึกษาหรือข้อมูลส่วนตัว</p></div></li>
+<li><div><b>เปิดใช้ Earth Engine API</b><p>เข้า <a href="https://console.cloud.google.com/apis/library/earthengine.googleapis.com" target="_blank" rel="noopener">หน้า Earth Engine API</a> ตรวจมุมบนว่าเลือก project ที่เพิ่งสร้าง แล้วเปิดใช้งาน API</p></div></li>
+<li><div><b>เปิดหน้าลงทะเบียน</b><p>เข้า <a href="https://console.cloud.google.com/earth-engine/configuration" target="_blank" rel="noopener">หน้า Earth Engine Configuration</a> แล้วเริ่มลงทะเบียน project</p></div></li>
+<li><div><b>ระบุประเภทหน่วยงานและตอบแบบสอบถาม</b><p>เลือกสถาบันการศึกษา (academic institution) และการใช้งานแบบ noncommercial จากนั้นตอบตามจริงว่าใช้เพื่อเรียนรายวิชาในมหาวิทยาลัย Google อาจระงับ project ที่แจ้งประเภทไม่ตรงกับการใช้งาน</p></div></li>
+<li><div><b>เลือก Community Tier</b><p>เป็นระดับที่เหมาะกับนักศึกษาปริญญาตรี และ<strong>ไม่ต้องผูกบัญชีชำระเงิน</strong> ถ้าหน้าจอขอข้อมูลบัตร ให้หยุดและตรวจว่าเลือก tier หรือประเภทการใช้งานผิดหรือไม่</p></div></li>
+<li><div><b>ตรวจผลการลงทะเบียน</b><p>เปิดหน้า Configuration อีกครั้ง ตรวจว่า project ลงทะเบียนเป็น noncommercial แล้ว จากนั้นจด Project ID ไว้ใช้ในสัปดาห์ถัดไป</p></div></li>
 </ol>
-<div class="note">ใช้บัญชีของตนเองเท่านั้น ห้ามใช้บัญชีอบรมร่วมกันหรือเผยแพร่รหัสผ่านในกลุ่มแชต</div>
+<div class="two" style="margin-top:22px">
+<div>
+<h3 style="margin-top:0">ระดับการใช้งานแบบ noncommercial</h3>
+<div class="scroll"><table>
+<thead><tr><th>Tier</th><th class="n">EECU-hours/เดือน</th><th>เงื่อนไข</th></tr></thead>
+<tbody>
+<tr><td><b>Community</b> (ใช้ในวิชานี้)</td><td class="n">150</td><td>ไม่ต้องมีบัญชีชำระเงิน</td></tr>
+<tr><td>Contributor</td><td class="n">1,000</td><td>ต้องผูกบัญชีชำระเงินเพื่อยืนยันตัวตน</td></tr>
+<tr><td>Partner</td><td class="n">สูงสุด 100,000</td><td>ยื่นคำขอแยก เฉพาะงานด้านภูมิอากาศและธรรมชาติ</td></tr>
+</tbody></table></div>
+<p style="margin-top:10px">EECU-hour คือหน่วยวัดปริมาณการประมวลผลของ GEE เมื่อใช้ครบโควตา งานยังทำต่อได้แต่ช้าลง และโควตาเริ่มนับใหม่ทุกต้นเดือน ส่วนสถานะ noncommercial ต้องยืนยันซ้ำทุกปี</p>
 </div>
 <div>
-<h3>ขั้นตอนที่ 2 รู้จัก Code Editor</h3>
-<div class="ed" aria-label="ผังหน้าจอ Code Editor">
-<div><b>ซ้าย</b><br>Scripts · Docs · Assets</div>
-<div class="c">ตัวแก้ไขโค้ด<br>Run · Save</div>
-<div><b>ขวา</b><br>Inspector · Console · Tasks</div>
-<div class="m">แผนที่: แสดงชั้นข้อมูลจาก Map.addLayer</div>
+<h3>ปัญหาที่พบบ่อย</h3>
+<div class="scroll"><table>
+<thead><tr><th>อาการ</th><th>วิธีแก้</th></tr></thead>
+<tbody>
+<tr><td>ขึ้นว่าไม่มีสิทธิ์ (permission denied)</td><td>ตรวจว่าลงชื่อด้วยบัญชีที่สร้าง project ถ้ามีหลายบัญชี ให้เปิดหน้าต่าง incognito แล้วลงชื่อเพียงบัญชีเดียว</td></tr>
+<tr><td>บัญชีมหาวิทยาลัยสร้าง project ไม่ได้</td><td>องค์กรอาจปิดสิทธิ์ไว้ ให้ติดต่อฝ่าย IT หรือใช้บัญชี Google ส่วนตัว</td></tr>
+<tr><td>Project ID ใช้ไม่ได้</td><td>ชื่อซ้ำหรือผิดรูปแบบ ให้เปลี่ยนคำหรือเติมตัวเลขท้ายชื่อ</td></tr>
+<tr><td>หาหน้าลงทะเบียนไม่พบ</td><td>ตรวจว่าเลือก project ถูกต้อง และเปิดใช้ Earth Engine API แล้ว</td></tr>
+</tbody></table></div>
 </div>
-<p>Docs ใช้ค้นหาคำสั่ง Inspector ใช้คลิกดูค่า pixel และพิกัด Console แสดงผลจาก <code>print()</code> และ Tasks ใช้สั่ง export</p>
 </div>
-</div>
-
-<h3>ขั้นตอนที่ 3 สคริปต์แรก: ตัวแปร นิพจน์ และการแสดงผล</h3>
-<div class="codebox"><span class="lab">week01_hello.js</span><button class="copy" type="button">คัดลอก</button><pre><code><span class="c1">// ตัวแปร (variable) และชนิดข้อมูล</span>
-var course = <span class="c2">'412243 การเขียนโปรแกรมคอมพิวเตอร์สำหรับระบบสารสนเทศภูมิศาสตร์'</span>;
-var week = <span class="c3">1</span>;
-var pixelSize = <span class="c3">30</span>;                 <span class="c1">// ขนาด pixel ของ Landsat (m)</span>
-var pixelCount = <span class="c3">1000</span>;
-
-<span class="c1">// นิพจน์ (expression): พื้นที่ = จำนวน pixel × ขนาด pixel²</span>
-var areaM2 = pixelCount * pixelSize * pixelSize;
-var areaRai = areaM2 / <span class="c3">1600</span>;            <span class="c1">// 1 ไร่ = 1,600 m²</span>
-
-<span class="c1">// การแสดงผล (output) ทาง Console</span>
-print(<span class="c2">'สวัสดี Google Earth Engine'</span>);
-print(<span class="c2">'รายวิชา'</span>, course, <span class="c2">'สัปดาห์'</span>, week);
-print(<span class="c2">'พื้นที่ (m²)'</span>, areaM2);
-print(<span class="c2">'พื้นที่ (ไร่)'</span>, areaRai);</code></pre></div>
-
-<h3>ขั้นตอนที่ 4 แผนที่แรก: ขอบเขตจังหวัดนครราชสีมา</h3>
-<div class="codebox"><span class="lab">week01_firstmap.js</span><button class="copy" type="button">คัดลอก</button><pre><code><span class="c1">// ขอบเขตจังหวัดจาก FAO GAUL (ชุดข้อมูลเดียวกับ Practice Day 2)</span>
-var provinces = ee.FeatureCollection(<span class="c2">'FAO/GAUL_SIMPLIFIED_500m/2015/level1'</span>);
-var korat = provinces.filter(ee.Filter.eq(<span class="c2">'ADM1_NAME'</span>, <span class="c2">'Nakhon Ratchasima'</span>));
-
-print(<span class="c2">'จำนวน feature'</span>, korat.size());
-Map.centerObject(korat, <span class="c3">8</span>);
-Map.addLayer(korat, {color: <span class="c2">'red'</span>}, <span class="c2">'ขอบเขตนครราชสีมา'</span>);
-
-<span class="c1">// ตัวอย่างสาธิต: ภาพ Sentinel-2 ฤดูแล้ง (รายละเอียดเรียนในสัปดาห์ 9–10)</span>
-var s2 = ee.ImageCollection(<span class="c2">'COPERNICUS/S2_SR_HARMONIZED'</span>)
-  .filterBounds(korat)
-  .filterDate(<span class="c2">'2025-01-01'</span>, <span class="c2">'2025-03-31'</span>)
-  .filter(ee.Filter.lt(<span class="c2">'CLOUDY_PIXEL_PERCENTAGE'</span>, <span class="c3">20</span>))
-  .median()
-  .clip(korat);
-Map.addLayer(s2, {bands: [<span class="c2">'B4'</span>, <span class="c2">'B3'</span>, <span class="c2">'B2'</span>], min: <span class="c3">0</span>, max: <span class="c3">3000</span>}, <span class="c2">'Sentinel-2 สีจริง'</span>);</code></pre></div>
-<div class="note">ถ้า Console แสดงจำนวน feature เป็น 0 ให้ใช้ Inspector คลิกบนจังหวัดเพื่อตรวจการสะกดค่า <code>ADM1_NAME</code> แล้วแก้ในโค้ด จากนั้นกด Save ไว้ใน repository <code>412243</code></div>
+<div class="note">ใช้บัญชีของตนเองเท่านั้น ห้ามใช้บัญชีอบรมร่วมกันหรือส่งรหัสผ่านในกลุ่มแชต</div>
+<p style="font-size:15px;color:var(--mute)">ตรวจสอบขั้นตอนกับเอกสารทางการของ Google เมื่อ 24 ธันวาคม 2569: <a href="https://developers.google.com/earth-engine/guides/access" target="_blank" rel="noopener">Earth Engine access</a>, <a href="https://developers.google.com/earth-engine/guides/noncommercial_tiers" target="_blank" rel="noopener">Noncommercial tiers</a> และ <a href="https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects" target="_blank" rel="noopener">Creating projects</a> ชื่อเมนูอาจเปลี่ยนได้</p>
 </div></section>
 
 <section class="band" id="quiz"><div class="wrap">
-<h2>แบบทดสอบท้ายบท 6 ข้อ</h2>
+<h2>แบบทดสอบท้ายบท 8 ข้อ</h2>
 <div class="quiz" id="qz"></div>
-<p class="score" id="score">ตอบแล้ว 0 จาก 6 ข้อ</p>
+<p class="score" id="score">ตอบแล้ว 0 จาก 8 ข้อ</p>
 <button class="reset" id="reset" type="button">เริ่มทำใหม่</button>
 </div></section>
 
@@ -364,11 +428,11 @@ Map.addLayer(s2, {bands: [<span class="c2">'B4'</span>, <span class="c2">'B3'</s
 <div>
 <h2>การบ้านส่งก่อนคาบสัปดาห์ที่ 2</h2>
 <ol class="steps">
-<li>บันทึกสคริปต์ทั้งสองไฟล์ใน repository <code>412243</code></li>
-<li>แก้ week01_hello.js ให้คำนวณพื้นที่จาก pixel Sentinel-2 ขนาด 10 m จำนวน 5,000 pixel เป็นตารางเมตร ไร่ และตารางกิโลเมตร</li>
-<li>แก้ week01_firstmap.js ให้แสดงจังหวัดบ้านเกิดของตนเอง และเปลี่ยนสีขอบเขต</li>
-<li>ใช้ Inspector คลิกจุดที่เป็นแหล่งน้ำ ป่าไม้ และเมือง แล้วจดค่า B4 B3 B2 ของแต่ละจุด</li>
-<li>ส่ง script link (ปุ่ม Get Link) พร้อมภาพหน้าจอ Console</li>
+<li>สมัคร GEE ให้เสร็จ แล้วส่ง Project ID พร้อมภาพหน้าจอ Earth Engine Configuration ที่แสดงสถานะการลงทะเบียน โดยปิดบังอีเมลและข้อมูลส่วนตัว</li>
+<li>เลือกปัญหาเชิงพื้นที่ในอำเภอบ้านเกิด 1 เรื่อง แล้วระบุดาวเทียมที่เหมาะสม พร้อมเหตุผลจากความละเอียดทั้ง 4 ด้าน</li>
+<li>จำแนกข้อมูลที่ต้องใช้ในข้อ 2 อย่างน้อย 4 ชั้น ว่าเป็น raster หรือ vector</li>
+<li>หาลองจิจูดของอำเภอบ้านเกิด แล้วระบุ UTM Zone และ EPSG บน WGS 84</li>
+<li>คำนวณว่าพื้นที่ 1 km² มีกี่ pixel เมื่อใช้ภาพขนาด 10 m, 30 m และ 250 m</li>
 </ol>
 </div>
 <div>
@@ -376,9 +440,11 @@ Map.addLayer(s2, {bands: [<span class="c2">'B4'</span>, <span class="c2">'B3'</s
 <p>สถาปัตยกรรม GEE การวิเคราะห์ปัญหา และผังงาน ให้ลองเขียนขั้นตอนเป็นภาษาไทยว่า “ถ้าต้องหาภาพ Landsat ที่มีเมฆน้อยที่สุดของจังหวัดนครราชสีมา ต้องทำอะไรบ้าง ตามลำดับใด”</p>
 <div class="refs">
 <h3>เอกสารอ้างอิง</h3>
-<p>พิสุทธิ นาคหมื่นไวย. (2567). <i>การประยุกต์ใช้ Google Earth Engine (GEE) เพื่องานด้านการจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อม</i> [เอกสารประกอบการอบรม Lecture Day 1 และ Practice Day 1]. Geo-Informatics in Resource and Environment Research and Training Center.</p>
+<p>พิสุทธิ นาคหมื่นไวย. (2567). <i>การประยุกต์ใช้ Google Earth Engine (GEE) เพื่องานด้านการจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อม</i> [เอกสารประกอบการอบรม Lecture Day 1]. Geo-Informatics in Resource and Environment Research and Training Center.</p>
+<p>Drusch, M., Del Bello, U., Carlier, S., Colin, O., Fernandez, V., Gascon, F., Hoersch, B., Isola, C., Laberinti, P., Martimort, P., Meygret, A., Spoto, F., Sy, O., Marchese, F., &amp; Bargellini, P. (2012). Sentinel-2: ESA’s optical high-resolution mission for GMES operational services. <i>Remote Sensing of Environment, 120</i>, 25–36. <a href="https://doi.org/10.1016/j.rse.2011.11.026">https://doi.org/10.1016/j.rse.2011.11.026</a></p>
+<p>Dwyer, J. L., Roy, D. P., Sauer, B., Jenkerson, C. B., Zhang, H. K., &amp; Lymburner, L. (2018). Analysis ready data: Enabling analysis of the Landsat archive. <i>Remote Sensing, 10</i>(9), 1363. <a href="https://doi.org/10.3390/rs10091363">https://doi.org/10.3390/rs10091363</a></p>
 <p>Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., &amp; Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <i>Remote Sensing of Environment, 202</i>, 18–27. <a href="https://doi.org/10.1016/j.rse.2017.06.031">https://doi.org/10.1016/j.rse.2017.06.031</a></p>
-<p>Tamiminia, H., Salehi, B., Mahdianpari, M., Quackenbush, L., Adeli, S., &amp; Brisco, B. (2020). Google Earth Engine for geo-big data applications: A meta-analysis and systematic review. <i>ISPRS Journal of Photogrammetry and Remote Sensing, 164</i>, 152–170. <a href="https://doi.org/10.1016/j.isprsjprs.2020.04.001">https://doi.org/10.1016/j.isprsjprs.2020.04.001</a></p>
+<p>Kumar, L., &amp; Mutanga, O. (2018). Google Earth Engine applications since inception: Usage, trends, and potential. <i>Remote Sensing, 10</i>(10), 1509. <a href="https://doi.org/10.3390/rs10101509">https://doi.org/10.3390/rs10101509</a></p>
 </div>
 </div>
 </div></section>
@@ -422,16 +488,18 @@ const Q=[
 ['ข้อมูลภาพจากดาวเทียม Landsat จัดเป็นแบบจำลองข้อมูลใด',['Vector','Raster','Attribute table'],1,'ภาพดาวเทียมเก็บเป็นกริดของ pixel จึงเป็น raster'],
 ['รหัส EPSG ของ UTM Zone 47N บน WGS 84 คือข้อใด',['4326','3857','32647'],2,'32647 คือ WGS 84 / UTM 47N ส่วน 4326 เป็นพิกัดภูมิศาสตร์ และ 3857 เป็น Web Mercator'],
 ['ไฟล์ใดของ shapefile เก็บตาราง attribute',['.shp','.dbf','.prj'],1,'.dbf เก็บ attribute ส่วน .shp เก็บ geometry และ .prj เก็บระบบพิกัด'],
-['เมื่อรันสคริปต์ GEE การคำนวณภาพหลักเกิดขึ้นที่ใด',['เครื่องคอมพิวเตอร์ของผู้เรียน','Google servers','Google Drive'],1,'Code Editor ส่งคำสั่งไปยัง Google servers ซึ่งคำนวณแล้วส่งผลลัพธ์กลับมา'],
-['JavaScript ใน GEE Code Editor ทำงานแบบใด',['Interpreter ทีละคำสั่ง','Compile เป็นไฟล์ .exe ก่อน','ต้องติดตั้ง Java บนเครื่อง'],0,'JavaScript เป็นภาษาแบบ interpreted และไม่เกี่ยวข้องกับภาษา Java'],
-['scale: 10 ในคำสั่งของ GEE หมายถึงอะไร',['ซูมระดับ 10','คำนวณผลลัพธ์ที่ความละเอียด 10 m','ใช้ภาพ 10 ภาพ'],1,'Scale ใน GEE คือขนาด pixel ของผลลัพธ์ที่ร้องขอ หน่วยเป็นเมตร']
+['ต้องการติดตามน้ำท่วมที่เปลี่ยนแปลงทุกไม่กี่วัน ควรให้ความสำคัญกับความละเอียดด้านใดเป็นพิเศษ',['Temporal','Radiometric','Spectral'],0,'Temporal resolution บอกว่าดาวเทียมกลับมาถ่ายซ้ำบ่อยเพียงใด'],
+['ข้อมูล 12 bit แยกระดับความเข้มได้กี่ระดับ',['12','256','4,096'],2,'2 ยกกำลัง 12 เท่ากับ 4,096 ระดับ ส่วน 256 ระดับคือ 8 bit'],
+['ข้อใดอธิบายการประมวลผลบน cloud ได้ถูกต้อง',['ดาวน์โหลดภาพทั้งหมดก่อนคำนวณ','ส่งคำสั่งไปคำนวณที่ server แล้วรับผลลัพธ์','ใช้งานได้โดยไม่ต้องมีอินเทอร์เน็ต'],1,'ข้อมูลและการคำนวณอยู่ที่ server เครื่องของเรารับเฉพาะผลลัพธ์'],
+['ข้อใดเป็น Project ID ที่ถูกต้องตามรูปแบบ',['GIS_412243','412243-gis','gis412243-mango27'],2,'ต้องขึ้นต้นด้วยตัวอักษรพิมพ์เล็ก และใช้ได้เฉพาะ a–z ตัวเลข และขีดกลาง'],
+['นักศึกษาปริญญาตรีที่ไม่ต้องการผูกบัญชีชำระเงิน ควรเลือก tier ใด',['Community','Contributor','Partner'],0,'Community Tier ไม่ต้องมีบัญชีชำระเงิน ส่วน Contributor ต้องผูกบัญชีเพื่อยืนยันตัวตน']
 ];
 const qz=document.getElementById('qz');
 const score=document.getElementById('score');
 let done={};
 const render=()=>{
 qz.innerHTML=Q.map((q,i)=>'<div class="q"><p>'+(i+1)+'. '+q[0]+'</p><div class="opts">'+q[1].map((o,j)=>'<button type="button" id="q'+i+'o'+j+'" data-q="'+i+'" data-o="'+j+'">'+o+'</button>').join('')+'</div><div class="fb" id="fb'+i+'" aria-live="polite"></div></div>').join('');
-done={};score.textContent='ตอบแล้ว 0 จาก 6 ข้อ';
+done={};score.textContent='ตอบแล้ว 0 จาก 8 ข้อ';
 };
 qz.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return;
@@ -441,16 +509,37 @@ b.classList.add(ok?'ok':'no');
 if(!ok)document.getElementById('q'+i+'o'+Q[i][2]).classList.add('ok');
 document.getElementById('fb'+i).textContent=(ok?'ถูกต้อง: ':'ยังไม่ถูก: ')+Q[i][3];
 const n=Object.keys(done).length,c=Object.values(done).filter(Boolean).length;
-score.textContent='ตอบแล้ว '+n+' จาก 6 ข้อ · ถูก '+c+' ข้อ';
+score.textContent='ตอบแล้ว '+n+' จาก 8 ข้อ · ถูก '+c+' ข้อ';
 });
 document.getElementById('reset').addEventListener('click',render);
 render();
 
-document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
-const txt=btn.parentElement.querySelector('pre').innerText;
-try{await navigator.clipboard.writeText(txt);btn.textContent='คัดลอกแล้ว'}catch(err){btn.textContent='คัดลอกไม่ได้ ให้เลือกข้อความเอง'}
-setTimeout(()=>{btn.textContent='คัดลอก'},1800);
-}));
+const cv=document.getElementById('pix'),cx=cv.getContext('2d');
+let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+const crop=[[111,160,84],[196,176,96],[143,181,99],[214,196,130],[84,136,74]];
+const plots=Array.from({length:400},()=>crop[Math.floor(rr()*5)]);
+const G=[];
+for(let y=0;y<300;y++)for(let x=0;x<300;x++){
+const riv=Math.abs(x-(70+34*Math.sin(y/48)+y*.12));
+let c=plots[Math.floor(y/17)*20+Math.floor(x/21)];
+if(x>185&&y<120)c=(x%14<3||y%12<3)?[120,118,116]:(x*7+y*3)%5<3?[205,198,188]:[182,92,74];
+if(Math.abs(y-(205-x*.2))<2)c=[84,82,84];
+if(riv<9)c=[52,120,184];else if(riv<14)c=[52,104,60];
+const n=(rr()-.5)*16;G.push(c.map(v=>v+n));
+}
+const pt={10:'pixel 10 m (เท่ากับ band สีจริงของ Sentinel-2): 300 × 300 = 90,000 pixel เห็นถนน แนวแม่น้ำ และรูปแปลงชัดเจน',30:'pixel 30 m (เท่ากับ Landsat): 100 × 100 = 10,000 pixel ยังแยกแปลงและแม่น้ำได้ แต่ถนนเริ่มกลืนกับพื้นที่ข้างเคียง',250:'pixel 250 m (เท่ากับ band ละเอียดที่สุดของ MODIS): 12 × 12 = 144 pixel แต่ละ pixel ผสมสิ่งปกคลุมดินหลายชนิด เรียกว่า mixed pixel'};
+const pix=m=>{
+const k=m/10;
+for(let y=0;y<300;y+=k)for(let x=0;x<300;x+=k){
+const t=[0,0,0];
+for(let j=0;j<k;j++)for(let i=0;i<k;i++){const g=G[(y+j)*300+x+i];t[0]+=g[0];t[1]+=g[1];t[2]+=g[2]}
+cx.fillStyle='rgb('+t.map(v=>Math.round(v/k/k)).join(',')+')';cx.fillRect(x,y,k,k);
+}
+document.getElementById('pixt').textContent=pt[m];
+document.querySelectorAll('#pixb button').forEach(b=>{const on=+b.dataset.m===m;b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on)});
+};
+document.getElementById('pixb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pix(+b.dataset.m)});
+pix(10);
 }
 </script>
 </body>

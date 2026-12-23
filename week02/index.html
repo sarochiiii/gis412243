@@ -85,6 +85,10 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.92em;overflow-wrap:anywher
 .note{border-left:4px solid var(--ochre);padding:8px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:12px 0}
 ol.steps{padding-left:22px;margin:8px 0 0}
 ol.steps li{margin-bottom:8px;padding-left:4px}
+.ed{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;grid-template-rows:auto 120px;gap:4px;border:2px solid var(--line);border-radius:12px;padding:4px;margin:12px 0;font-size:14px}
+.ed div{border-radius:8px;padding:10px;background:var(--panel)}
+.ed .m{grid-column:1/-1;background:linear-gradient(135deg,#7fb37a,#c9b46a 55%,#6aa6d6);color:#12201d;font-weight:600}
+.ed .c{background:var(--code);color:#d9efe9;font-family:"IBM Plex Mono",monospace}
 .codebox{position:relative;margin:10px 0 16px}
 .codebox pre{background:var(--code);color:#d9efe9;border-radius:12px;padding:16px;padding-top:44px;margin:0;font:14px/1.6 "IBM Plex Mono",monospace;overflow-x:auto}
 .codebox .lb{position:absolute;top:10px;left:16px;font-size:13px;color:#9fc7bd}
@@ -107,7 +111,7 @@ ol.steps li{margin-bottom:8px;padding-left:4px}
 footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 @media(max-width:900px){.arch{grid-template-columns:minmax(0,1fr)}.arch .ar{transform:rotate(90deg);height:30px}}
 @media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.steps6,.struct{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.steps6,.struct{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 5px}.fc{font-size:14px}}
+@media(max-width:600px){.ed{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.ed .m{min-height:90px}.steps6,.struct{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 5px}.fc{font-size:14px}}
 </style>
 </head>
 <body>
@@ -119,10 +123,11 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <h1><span class="nw">สถาปัตยกรรม GEE</span> <span class="nw">การวิเคราะห์ปัญหา</span> <span class="nw">และผังงาน</span></h1>
 <p style="margin-top:14px">ก่อนเขียนโค้ด ผู้เขียนโปรแกรมต้องรู้ว่าคำสั่งไปทำงานที่ใด และต้องแตกปัญหาให้เป็นลำดับขั้นที่ชัดเจน สัปดาห์นี้ใช้โจทย์เดียวตลอดคาบ คือ “หาภาพ Landsat 9 ที่มีเมฆน้อยที่สุดของจังหวัดนครราชสีมา” ผังงานด้านข้างคือคำตอบที่จะเขียนเป็นโค้ดในปฏิบัติการ</p>
 <ul class="obj">
-<li><b>1</b><span>อธิบายองค์ประกอบของ GEE ได้แก่ client, Earth Engine API และโครงสร้างพื้นฐานของ Google</span></li>
-<li><b>2</b><span>ใช้ GEE Guides, API Reference, Docs, Inspector และรูปแบบเวลา ISO 8601 ได้</span></li>
-<li><b>3</b><span>วิเคราะห์ปัญหาเชิงพื้นที่โดยแยก input, process และ output</span></li>
-<li><b>4</b><span>เขียนผังงานและ pseudocode แล้วแปลงเป็นสคริปต์ GEE</span></li>
+<li><b>1</b><span>ใช้ Code Editor รันและบันทึกสคริปต์แรกได้</span></li>
+<li><b>2</b><span>อธิบายองค์ประกอบของ GEE ได้แก่ client, Earth Engine API และโครงสร้างพื้นฐานของ Google</span></li>
+<li><b>3</b><span>ใช้ GEE Guides, API Reference, Docs, Inspector และรูปแบบเวลา ISO 8601 ได้</span></li>
+<li><b>4</b><span>วิเคราะห์ปัญหาเชิงพื้นที่โดยแยก input, process และ output</span></li>
+<li><b>5</b><span>เขียนผังงานและ pseudocode แล้วแปลงเป็นสคริปต์ GEE</span></li>
 </ul>
 </div>
 <div class="fc" role="img" aria-label="ผังงานการหาภาพ Landsat 9 ที่มีเมฆน้อยที่สุดของจังหวัดนครราชสีมา">
@@ -146,10 +151,65 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 </header>
 
 <nav class="toc" aria-label="สารบัญ"><div class="scroll">
-<a href="../">← หน้ารายวิชา</a><a href="#arch">สถาปัตยกรรม GEE</a><a href="#compute">การคำนวณและโควตา</a><a href="#ref">แหล่งอ้างอิง</a><a href="#time">เวลา ISO 8601</a><a href="#analysis">การวิเคราะห์ปัญหา</a><a href="#flow">ผังงาน</a><a href="#lab">ปฏิบัติการ</a><a href="#quiz">แบบทดสอบ</a><a href="#hw">การบ้าน</a>
+<a href="../">← หน้ารายวิชา</a><a href="#editor">รู้จัก Code Editor</a><a href="#arch">สถาปัตยกรรม GEE</a><a href="#compute">การคำนวณและโควตา</a><a href="#ref">แหล่งอ้างอิง</a><a href="#time">เวลา ISO 8601</a><a href="#analysis">การวิเคราะห์ปัญหา</a><a href="#flow">ผังงาน</a><a href="#lab">ปฏิบัติการ</a><a href="#quiz">แบบทดสอบ</a><a href="#hw">การบ้าน</a>
 </div></nav>
 
 <main>
+<section class="band" id="editor"><div class="wrap">
+<h2>รู้จัก Code Editor และรันสคริปต์แรก</h2>
+<p>Code Editor คือหน้าเว็บสำหรับเขียนและรันคำสั่ง GEE ก่อนเริ่มต้องลงทะเบียน Cloud project ให้เสร็จตาม<a href="../week01/#register">ขั้นตอนในสัปดาห์ที่ 1</a></p>
+<h3>1. เข้าใช้งานและเลือก project</h3>
+<ol class="steps">
+<li>เข้า <a href="https://code.earthengine.google.com" target="_blank" rel="noopener">code.earthengine.google.com</a> ด้วยบัญชี Google เดียวกับที่ใช้สมัคร</li>
+<li>คลิกไอคอนโปรไฟล์ เลือก Change Cloud Project แล้วเลือก Project ID ที่ลงทะเบียนไว้</li>
+<li>สร้าง repository ชื่อ <code>412243</code> ในแท็บ Scripts เพื่อเก็บงานทั้งภาคเรียน</li>
+</ol>
+<h3>2. ส่วนประกอบของหน้าจอ</h3>
+<div class="ed" aria-label="ผังหน้าจอ Code Editor">
+<div><b>ซ้าย</b><br>Scripts · Docs · Assets</div>
+<div class="c">ตัวแก้ไขโค้ด<br>Run · Save</div>
+<div><b>ขวา</b><br>Inspector · Console · Tasks</div>
+<div class="m">แผนที่: แสดงชั้นข้อมูลจาก Map.addLayer</div>
+</div>
+<p>Docs ใช้ค้นหาคำสั่ง Inspector ใช้คลิกดูค่า pixel และพิกัด Console แสดงผลจาก <code>print()</code> และ Tasks ใช้สั่ง export</p>
+<h3>3. สคริปต์แรก: ตัวแปร นิพจน์ และการแสดงผล</h3>
+<p>คัดลอกโค้ดไปวางในตัวแก้ไข กด Run แล้วดูผลใน Console</p>
+<div class="codebox"><span class="lb">week02_hello.js</span><button class="copy" type="button">คัดลอก</button><pre><code><span class="c1">// ตัวแปร (variable) และชนิดข้อมูล</span>
+var course = <span class="c2">'412243 การเขียนโปรแกรมคอมพิวเตอร์สำหรับระบบสารสนเทศภูมิศาสตร์'</span>;
+var week = <span class="c3">2</span>;
+var pixelSize = <span class="c3">30</span>;                 <span class="c1">// ขนาด pixel ของ Landsat (m)</span>
+var pixelCount = <span class="c3">1000</span>;
+
+<span class="c1">// นิพจน์ (expression): พื้นที่ = จำนวน pixel × ขนาด pixel²</span>
+var areaM2 = pixelCount * pixelSize * pixelSize;
+var areaRai = areaM2 / <span class="c3">1600</span>;            <span class="c1">// 1 ไร่ = 1,600 m²</span>
+
+<span class="c1">// การแสดงผล (output) ทาง Console</span>
+print(<span class="c2">'สวัสดี Google Earth Engine'</span>);
+print(<span class="c2">'รายวิชา'</span>, course, <span class="c2">'สัปดาห์'</span>, week);
+print(<span class="c2">'พื้นที่ (m²)'</span>, areaM2);
+print(<span class="c2">'พื้นที่ (ไร่)'</span>, areaRai);</code></pre></div>
+<h3>4. แผนที่แรก: ขอบเขตจังหวัดนครราชสีมา</h3>
+<div class="codebox"><span class="lb">week02_firstmap.js</span><button class="copy" type="button">คัดลอก</button><pre><code><span class="c1">// ขอบเขตจังหวัดจาก FAO GAUL (ชุดข้อมูลเดียวกับ Practice Day 2)</span>
+var provinces = ee.FeatureCollection(<span class="c2">'FAO/GAUL_SIMPLIFIED_500m/2015/level1'</span>);
+var korat = provinces.filter(ee.Filter.eq(<span class="c2">'ADM1_NAME'</span>, <span class="c2">'Nakhon Ratchasima'</span>));
+
+print(<span class="c2">'จำนวน feature'</span>, korat.size());
+Map.centerObject(korat, <span class="c3">8</span>);
+Map.addLayer(korat, {color: <span class="c2">'red'</span>}, <span class="c2">'ขอบเขตนครราชสีมา'</span>);
+
+<span class="c1">// ตัวอย่างสาธิต: ภาพ Sentinel-2 ฤดูแล้ง (รายละเอียดเรียนในสัปดาห์ 9–10)</span>
+var s2 = ee.ImageCollection(<span class="c2">'COPERNICUS/S2_SR_HARMONIZED'</span>)
+  .filterBounds(korat)
+  .filterDate(<span class="c2">'2025-01-01'</span>, <span class="c2">'2025-03-31'</span>)
+  .filter(ee.Filter.lt(<span class="c2">'CLOUDY_PIXEL_PERCENTAGE'</span>, <span class="c3">20</span>))
+  .median()
+  .clip(korat);
+Map.addLayer(s2, {bands: [<span class="c2">'B4'</span>, <span class="c2">'B3'</span>, <span class="c2">'B2'</span>], min: <span class="c3">0</span>, max: <span class="c3">3000</span>}, <span class="c2">'Sentinel-2 สีจริง'</span>);</code></pre></div>
+<div class="note">ถ้า Console แสดงจำนวน feature เป็น 0 ให้ใช้ Inspector คลิกบนจังหวัดเพื่อตรวจการสะกดค่า <code>ADM1_NAME</code> แล้วแก้ในโค้ด จากนั้นกด Save ไว้ใน repository <code>412243</code></div>
+<div class="note"><b>Scale ใน GEE</b> หมายถึงความละเอียดของ pixel ที่ใช้คำนวณผลลัพธ์ เช่น <code>scale: 30</code> คือคำนวณที่ 30 m ต่างจากโปรแกรม GIS ทั่วไปตรงที่ GEE กำหนด scale จากผลลัพธ์ที่ร้องขอ ไม่ใช่จากข้อมูลนำเข้า</div>
+</div></section>
+
 <section class="band" id="arch"><div class="wrap">
 <h2>ผู้เรียนเขียนคำสั่งที่ client ส่วนข้อมูลและการคำนวณอยู่ที่ Google</h2>
 <p>GEE เป็นแพลตฟอร์มคำนวณข้อมูลเชิงพื้นที่บนโครงสร้างพื้นฐานของ Google ผู้ใช้โต้ตอบได้หลายช่องทาง ทุกช่องทางส่งคำขอผ่าน Earth Engine API ไปยัง server ที่เก็บคลังข้อมูลระดับ petabyte และคำนวณแบบขนาน แล้วส่งเฉพาะผลลัพธ์กลับมา (Gorelick et al., 2017)</p>
@@ -368,6 +428,7 @@ Map.addLayer(korat.style({color: <span class="c2">'red'</span>, fillColor: <span
 <div>
 <h2>การบ้านส่งก่อนคาบสัปดาห์ที่ 3</h2>
 <ol class="steps">
+<li>แก้ week02_hello.js ให้คำนวณพื้นที่จาก pixel Sentinel-2 ขนาด 10 m จำนวน 5,000 pixel เป็นตารางเมตร ไร่ และตารางกิโลเมตร และแก้ week02_firstmap.js ให้แสดงจังหวัดบ้านเกิดของตนเอง</li>
 <li>ผังงาน ตาราง input–process–output และ pseudocode ของโจทย์ใน 2.1</li>
 <li>สคริปต์ week02_leastcloud.js ที่ปรับให้ใช้กับภาพ Sentinel-2 (<code>COPERNICUS/S2_SR_HARMONIZED</code>) โดยค้นใน Docs ว่าต้องเปลี่ยนชื่อ property ของเมฆเป็นอะไร</li>
 <li>คำตอบจากข้อ 2.2 และ 2.4 พร้อมภาพหน้าจอ Console และ Profiler</li>
