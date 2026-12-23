@@ -79,6 +79,13 @@ ol.steps li{margin-bottom:8px;padding-left:4px}
 .copy:focus-visible{outline:2px solid var(--ochre)}
 .c1{color:#8fb9ad}.c2{color:#f2c46d}.c3{color:#9dd3ff}
 .note{border-left:4px solid var(--ochre);padding:8px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:12px 0}
+.faq{display:grid;gap:8px;margin:8px 0 4px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.faq summary{cursor:pointer;padding:12px 16px;font-weight:600;border-radius:12px}
+.faq summary:hover{background:var(--panel)}
+.faq summary:focus-visible{outline:2px solid var(--teal2)}
+.faq details>div{padding:2px 16px 6px}
+.faq a{color:light-dark(#1f6f6b,#7fd0c4)}
 .quiz{display:grid;gap:14px}
 .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .q p{font-weight:600;margin-bottom:8px}
@@ -118,7 +125,7 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 </header>
 
 <nav class="toc" aria-label="สารบัญ"><div class="scroll">
-<a href="../">← หน้ารายวิชา</a><a href="#course">ภาพรวมรายวิชา</a><a href="#geo">ภูมิสารสนเทศ</a><a href="#data">Raster และ Vector</a><a href="#crs">ระบบพิกัด</a><a href="#computer">การทำงานของคอมพิวเตอร์</a><a href="#bigdata">Big data และ GEE</a><a href="#lab">ปฏิบัติการ</a><a href="#quiz">แบบทดสอบ</a><a href="#hw">การบ้าน</a>
+<a href="../">← หน้ารายวิชา</a><a href="#course">ภาพรวมรายวิชา</a><a href="#geo">ภูมิสารสนเทศ</a><a href="#data">Raster และ Vector</a><a href="#crs">ระบบพิกัด</a><a href="#computer">การทำงานของคอมพิวเตอร์</a><a href="#bigdata">Big data และ GEE</a><a href="#gee-faq">ถาม–ตอบ GEE</a><a href="#lab">ปฏิบัติการ</a><a href="#quiz">แบบทดสอบ</a><a href="#hw">การบ้าน</a>
 </div></nav>
 
 <main>
@@ -253,6 +260,35 @@ footer{background:var(--teal);color:#cfe6e0;font-size:14px}
 <tr><td>Veracity (ความน่าเชื่อถือ)</td><td>เมฆ เงา และความคลาดเคลื่อนของเซนเซอร์</td></tr>
 <tr><td>Value (คุณค่า)</td><td>แผนที่การใช้ที่ดิน น้ำท่วม ภัยแล้ง และป่าไม้</td></tr>
 </tbody></table></div>
+</div></section>
+
+<section class="band" id="gee-faq"><div class="wrap">
+<h2>คำถามที่พบบ่อยเกี่ยวกับ Google Earth Engine</h2>
+<p>คลิกที่คำถามเพื่ออ่านคำตอบ</p>
+<h3>รู้จัก Earth Engine</h3>
+<div class="faq">
+<details open><summary>Earth Engine คืออะไร</summary><div><p>Earth Engine เป็นแพลตฟอร์มสำหรับการวิเคราะห์เชิงวิทยาศาสตร์และการแสดงผลชุดข้อมูลภูมิสารสนเทศ (geospatial dataset) สำหรับผู้ใช้ในภาคการศึกษา องค์กรไม่แสวงหากำไร ภาคธุรกิจ และหน่วยงานภาครัฐ</p><p>Earth Engine ให้บริการภาพถ่ายดาวเทียมและจัดเก็บไว้ในคลังข้อมูลสาธารณะ ซึ่งรวมภาพโลกในอดีตย้อนหลังไปมากกว่า 40 ปี ภาพใหม่ถูกนำเข้าสู่ระบบทุกวัน และเปิดให้ใช้ทำเหมืองข้อมูล (data mining) ในระดับโลก</p><p>นอกจากนี้ Earth Engine ยังมี API และเครื่องมืออื่นที่รองรับการวิเคราะห์ชุดข้อมูลขนาดใหญ่</p></div></details>
+<details><summary>Earth Engine แตกต่างจาก Google Earth อย่างไร</summary><div><p>Google Earth ช่วยให้ผู้ใช้ท่องสำรวจและเรียนรู้เกี่ยวกับโลกผ่านลูกโลกเสมือน (virtual globe) โดยเรียกดูภาพถ่ายดาวเทียม แผนที่ ภูมิประเทศ อาคาร 3 มิติ และข้อมูลอื่น ๆ ได้</p><p>ส่วน Earth Engine เป็นเครื่องมือสำหรับวิเคราะห์ข้อมูลภูมิสารสนเทศ เช่น วิเคราะห์พื้นที่ป่าไม้และแหล่งน้ำ การเปลี่ยนแปลงการใช้ที่ดิน หรือประเมินความสมบูรณ์ของพื้นที่เกษตรกรรม</p><p>แม้เครื่องมือทั้งสองใช้ข้อมูลบางส่วนร่วมกัน แต่มีเพียงภาพและข้อมูลบางส่วนของ Google Earth เท่านั้นที่นำมาวิเคราะห์ใน Earth Engine ได้</p></div></details>
+<details><summary>ข้อมูลใน Earth Engine ต่างจากข้อมูล Landsat และ Sentinel ใน Google Cloud อย่างไร</summary><div><p>ทีม Earth Engine ทำงานร่วมกับ Google Cloud อย่างใกล้ชิด เพื่อนำชุดข้อมูล <a href="https://cloud.google.com/storage/docs/public-datasets/landsat" target="_blank" rel="noopener">Landsat</a> และ <a href="https://cloud.google.com/storage/docs/public-datasets/sentinel-2" target="_blank" rel="noopener">Sentinel-2</a> ไปไว้บน Google Cloud Storage ซึ่งเป็นส่วนหนึ่งของ<a href="https://cloud.google.com/storage/docs/public-datasets/" target="_blank" rel="noopener">โครงการข้อมูลสาธารณะ</a>ของ Google Cloud</p><p>ชุดข้อมูลบน Google Cloud ช่วยให้บริการ Cloud เช่น <a href="https://cloud.google.com/compute/" target="_blank" rel="noopener">Google Compute Engine</a> หรือ <a href="https://cloud.google.com/ml/" target="_blank" rel="noopener">Google Cloud Machine Learning</a> เข้าถึงข้อมูลได้โดยตรง สะดวกและมีประสิทธิภาพมากขึ้น</p><p>ทั้งนี้ Code Editor และ API ของ Earth Engine ไม่ได้เรียกใช้ชุดข้อมูลบน Cloud ดังกล่าว แต่เรียกใช้ Data Catalog ของ Earth Engine โดยตรง</p></div></details>
+<details><summary>เหตุใด Google จึงพัฒนา Earth Engine</summary><div><p><a href="https://www.google.com/about/company/" target="_blank" rel="noopener">พันธกิจของ Google</a> คือการจัดระเบียบข้อมูลของโลก และทำให้ทุกคนเข้าถึงและใช้ประโยชน์ได้ Earth Engine สอดคล้องกับพันธกิจนี้ โดยจัดระเบียบข้อมูลภูมิสารสนเทศและเปิดให้นำไปวิเคราะห์</p><p>ในภาพรวม Google มุ่งใช้เทคโนโลยีทำให้โลกดีขึ้น โครงสร้างพื้นฐานทางเทคนิคของ Earth Engine จึงรองรับโครงการด้านมนุษยธรรม วิทยาศาสตร์ และสิ่งแวดล้อม ซึ่ง Google ภูมิใจที่ได้สนับสนุน</p></div></details>
+<details><summary>Earth Engine ช่วยงานของผู้ใช้หรือหน่วยงานได้อย่างไร</summary><div><p>Earth Engine ให้ผู้ใช้เข้าถึงคลังภาพถ่ายดาวเทียมและข้อมูลภูมิสารสนเทศอื่นจำนวนมากผ่านเว็บได้โดยง่าย ในรูปแบบที่พร้อมวิเคราะห์ (analysis-ready) คลังข้อมูลนี้ทำงานคู่กับกำลังประมวลผลที่ปรับขนาดได้จากศูนย์ข้อมูลของ Google และ API ที่ยืดหยุ่น ผู้ใช้จึงนำขั้นตอนงานภูมิสารสนเทศ (geospatial workflow) ที่มีอยู่มาใช้ได้อย่างราบรื่น และทำการวิเคราะห์และแสดงผลขั้นสูงในระดับโลกได้</p></div></details>
+<details><summary>มีผู้นำ Earth Engine ไปใช้ทำอะไรบ้าง</summary><div><p>นักวิจัย องค์กรไม่แสวงหากำไร นักการศึกษา และหน่วยงานภาครัฐ ใช้ Earth Engine วิเคราะห์ข้อมูลภูมิสารสนเทศขนาดใหญ่ ดูตัวอย่างการใช้งานจริงได้ที่ <a href="https://earthengine.google.com/case_studies/" target="_blank" rel="noopener">Case Studies</a></p></div></details>
+</div>
+<h3>การเข้าถึงและการใช้งาน</h3>
+<div class="faq">
+<details><summary>ขอสิทธิ์เข้าใช้งานได้อย่างไร</summary><div><p>ผู้ใช้ต้อง<a href="https://code.earthengine.google.com/register" target="_blank" rel="noopener">ลงทะเบียน Google Cloud project</a> เพื่อเข้าใช้ Earth Engine ดูรายละเอียดเพิ่มเติมที่ <a href="https://developers.google.com/earth-engine/guides/access" target="_blank" rel="noopener">Google Earth Engine Developers Site</a></p></div></details>
+<details><summary>ใช้ Earth Engine จากบัญชี Google มากกว่าหนึ่งบัญชีได้หรือไม่</summary><div><p>บัญชี Earth Engine หนึ่งบัญชีผูกกับบัญชี Google เพียงบัญชีเดียว การสร้างบัญชี Earth Engine หลายบัญชีเพื่อหลีกเลี่ยงข้อจำกัดด้านโควตา ถือเป็นการละเมิด<a href="https://earthengine.google.com/terms" target="_blank" rel="noopener">ข้อกำหนดในการให้บริการของ Earth Engine</a></p></div></details>
+<details><summary>Earth Engine ทำงานอย่างไร</summary><div><p>ดูเอกสารประกอบและตัวอย่างได้ที่ <a href="https://developers.google.com/earth-engine/" target="_blank" rel="noopener">Google Earth Engine Developers Site</a></p></div></details>
+<details><summary>Earth Engine ใช้ร่วมกับเครื่องมือที่มีอยู่ได้หรือไม่</summary><div><p>ผู้ใช้นำเข้าภาพและข้อมูลจากแหล่งอื่นมาวิเคราะห์ใน Earth Engine ได้ ในทางกลับกัน ผลการวิเคราะห์จาก Earth Engine ก็ดาวน์โหลดไปใช้กับเครื่องมืออื่นได้เช่นกัน</p></div></details>
+</div>
+<h3>ข้อมูลและการเผยแพร่ผลงาน</h3>
+<div class="faq">
+<details><summary>มีชุดข้อมูลใดให้ใช้บ้าง</summary><div><p>Earth Engine มี <a href="https://developers.google.com/earth-engine/datasets/" target="_blank" rel="noopener">Data Catalog</a> ที่ค้นหาได้ ครอบคลุมคลังภาพ Landsat ทั้งหมดของ EROS (USGS/NASA) ชุดข้อมูล MODIS จำนวนมาก ข้อมูล Sentinel-1 ข้อมูล NAIP ข้อมูลหยาดน้ำฟ้า (precipitation) อุณหภูมิผิวน้ำทะเล ข้อมูลภูมิอากาศ CHIRPS และข้อมูลความสูงภูมิประเทศ</p><p>ผู้ใช้ยังอัปโหลดข้อมูลของตนเองเพื่อนำมาวิเคราะห์ใน Earth Engine ได้ โดยควบคุมสิทธิ์การเข้าถึงได้เองทั้งหมด</p></div></details>
+<details><summary>ขอเพิ่มชุดข้อมูลใน Data Catalog สาธารณะได้อย่างไร</summary><div><p>แจ้งคำขอผ่านระบบ Issue Tracker ทั้งการขอเพิ่ม<a href="https://issuetracker.google.com/issues?q=status:(open%20%7C%20new%20%7C%20assigned%20%7C%20accepted)%20componentid:1161680&amp;p=1" target="_blank" rel="noopener">ชุดข้อมูลใหม่</a> และการขอปรับปรุง<a href="https://issuetracker.google.com/issues?q=status:(open%20%7C%20new%20%7C%20assigned%20%7C%20accepted)%20componentid:1161653" target="_blank" rel="noopener">ชุดข้อมูลที่มีอยู่</a></p></div></details>
+<details><summary>ใช้ภาพและข้อมูล vector ที่ตนเองเป็นเจ้าของสิทธิ์ได้หรือไม่</summary><div><p>ได้ Earth Engine รองรับการอัปโหลดข้อมูล raster และ vector ของผู้ใช้ เช่น GeoTIFF หรือ Shapefile เพื่อนำมาวิเคราะห์</p></div></details>
+<details><summary>แบ่งปันหรือเผยแพร่ผลการวิเคราะห์ได้อย่างไร</summary><div><p>Google สนับสนุนให้ผู้ใช้เผยแพร่ผลงาน โดยแบ่งปันผลลัพธ์และสคริปต์การวิเคราะห์ให้ผู้ใช้ Earth Engine คนอื่นได้โดยตรง หรือดาวน์โหลดแล้วแบ่งปันเช่นเดียวกับข้อมูลทั่วไป</p></div></details>
+</div>
+<div class="note">ที่มา: แปลและเรียบเรียงจาก Google Earth Engine, <a href="https://earthengine.google.com/faq/" target="_blank" rel="noopener">FAQ</a> เฉพาะ 14 ข้อแรก</div>
 </div></section>
 
 <section class="band" id="lab"><div class="wrap">
